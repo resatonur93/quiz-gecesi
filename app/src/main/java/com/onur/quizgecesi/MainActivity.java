@@ -3,8 +3,12 @@ package com.onur.quizgecesi;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Color;
+import android.content.Context;
 import android.os.Bundle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -21,17 +25,20 @@ public class MainActivity extends Activity {
 
         // Oyun sırasında ekran kapanmasın
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        getWindow().setStatusBarColor(Color.parseColor("#2a1036"));
-        getWindow().setNavigationBarColor(Color.parseColor("#4a1650"));
+        getWindow().setStatusBarColor(Color.parseColor("#F8F3E9"));
+        getWindow().setNavigationBarColor(Color.parseColor("#F8F3E9"));
+        getWindow().getDecorView().setSystemUiVisibility(
+                android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#2a1036"));
+        webView.setBackgroundColor(Color.parseColor("#F8F3E9"));
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);   // puanlar localStorage'da saklanır
         s.setMediaPlaybackRequiresUserGesture(false);
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
+        webView.addJavascriptInterface(new Bridge(), "Android");
         setContentView(webView);
 
         if (savedInstanceState != null) {
@@ -55,5 +62,15 @@ public class MainActivity extends Activity {
                 MainActivity.super.onBackPressed();
             }
         });
+    }
+
+    // Oyundan titreşim çağırmak için köprü: Android.vibrate(ms)
+    private class Bridge {
+        @JavascriptInterface
+        public void vibrate(int ms) {
+            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) return;
+            v.vibrate(VibrationEffect.createOneShot(Math.max(1, Math.min(ms, 1000)), VibrationEffect.DEFAULT_AMPLITUDE));
+        }
     }
 }

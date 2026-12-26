@@ -2,61 +2,92 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Quiz Gecesi</title>
 <style>
   :root{
-    --bg1:#2a1036; --bg2:#4a1650; --card:#ffffff; --ink:#2b1630; --muted:#7a6680;
-    --pink:#ff5c9e; --pink2:#ff8fbf; --violet:#8b5cf6; --mint:#22c7a0; --red:#ff5a5a; --gold:#ffc53d;
+    --cream:#F8F3E9; --ink:#1E1A17; --orange:#F4623A; --blue:#2F86E6; --green:#77DD8F;
+    --yellow:#F8C73C; --pink:#FF7FB5; --purple:#9B6BF2; --white:#fff; --muted:#6f655c;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
-    background:radial-gradient(circle at 20% 0%,#6b1f6e 0,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));
-    min-height:100%;overflow-x:hidden;user-select:none}
-  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
-  h1{font-size:34px;margin:8px 0 2px;letter-spacing:.5px}
-  h2{font-size:22px;margin:4px 0 12px}
-  .sub{color:#f3d6ea;opacity:.85;margin:0 0 18px}
-  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;
-    color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 6px 18px rgba(0,0,0,.25);margin:8px 0}
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{background:rgba(255,255,255,.12);box-shadow:none}
-  .btn.ok{background:var(--mint)} .btn.no{background:var(--red)} .btn.gold{background:var(--gold);color:#3a2600}
-  .row{display:flex;gap:10px} .row>*{flex:1}
-  input{width:100%;padding:14px;border-radius:14px;border:0;font-size:18px;margin:6px 0 12px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .mode{background:rgba(255,255,255,.1);border-radius:18px;padding:16px 12px;text-align:center;border:1px solid rgba(255,255,255,.15)}
-  .mode:active{background:rgba(255,255,255,.2)}
-  .mode .e{font-size:36px} .mode b{display:block;margin-top:6px;font-size:16px} .mode small{color:#f0cfe4;opacity:.8}
-  .card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 18px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-  .card .q{font-size:22px;font-weight:700;line-height:1.3}
-  .opt{display:block;width:100%;text-align:left;border:2px solid #eedcea;background:#fff7fb;color:var(--ink);
-    border-radius:14px;padding:14px;font-size:17px;margin:8px 0;font-weight:600}
-  .opt.right{background:#d7f8ee;border-color:var(--mint)} .opt.wrong{background:#ffe1e1;border-color:var(--red)}
-  .score{display:flex;gap:10px;margin:6px 0 10px}
-  .pl{flex:1;background:rgba(255,255,255,.1);border-radius:14px;padding:10px;text-align:center;border:2px solid transparent}
-  .pl.turn{border-color:var(--gold);background:rgba(255,197,61,.15)}
-  .pl .n{font-size:14px;opacity:.9} .pl .s{font-size:26px;font-weight:800}
-  .top{display:flex;justify-content:space-between;align-items:center}
-  .back{background:none;border:0;color:#fff;font-size:16px;padding:6px 0;opacity:.85}
-  .pill{display:inline-block;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:99px;font-size:14px}
-  .timer{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:8px 0}
-  .timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));width:100%;transition:width .25s linear}
-  .big{font-size:64px;text-align:center;margin:8px 0}
-  .muted{color:var(--muted)}
-  .taboo{list-style:none;padding:0;margin:12px 0 0}
-  .taboo li{background:#ffe8f2;color:#b3245f;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700;text-align:center}
+  html,body{margin:0;height:100%;background:var(--cream)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);user-select:none;overflow-x:hidden}
+  .wrap{max-width:540px;margin:0 auto;padding:22px 18px 110px;min-height:100vh}
+  .mono{font-family:ui-monospace,"Courier New",monospace;letter-spacing:2px;font-weight:700;text-transform:uppercase;font-size:14px}
+  .logo{font-size:34px;font-weight:900;letter-spacing:-1.5px}
+  .logo i{color:var(--orange);font-style:normal}
+  h1{font-size:40px;line-height:1.05;margin:6px 0 18px;font-weight:900;letter-spacing:-1px}
+  h2{font-size:28px;margin:6px 0 12px;font-weight:900;letter-spacing:-.5px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  /* kalın çizgili bileşenler */
+  .chunk{border:3px solid var(--ink);border-radius:26px;box-shadow:5px 6px 0 var(--ink)}
+  .chunk:active{transform:translate(3px,4px);box-shadow:2px 2px 0 var(--ink)}
+  .pill{display:inline-block;white-space:nowrap;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;margin-right:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .game{position:relative;padding:16px 16px 18px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden}
+  .game.wide{grid-column:1/-1;min-height:178px}
+  .game .t{font-size:27px;font-weight:900;line-height:1.05;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+  .game.wide .t{font-size:38px}
+  .game.dark{color:var(--ink)}
+  .game .face{position:absolute;right:10px;top:10px}
+  .game:not(.wide) .face{transform:scale(.72);transform-origin:top right}
+  .game:not(.wide) .tags{padding-right:40px}
+  .game .pill{margin-bottom:6px}
+  .r1{transform:rotate(-1deg)} .r2{transform:rotate(1.2deg)} .r3{transform:rotate(-.6deg)}
+  .btn{display:block;width:100%;font:inherit;font-size:20px;font-weight:900;padding:16px;margin:12px 0;color:var(--ink);background:var(--yellow);text-align:center}
+  .btn.orange{background:var(--orange);color:#fff} .btn.blue{background:var(--blue);color:#fff}
+  .btn.green{background:var(--green)} .btn.white{background:#fff} .btn.pink{background:var(--pink)}
+  .row{display:flex;gap:12px} .row>*{flex:1}
+  .card{background:#fff;padding:22px 18px;margin:14px 0}
+  .q{font-size:24px;font-weight:900;line-height:1.25}
+  .muted{color:var(--muted);font-weight:600}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:18px;font-weight:800;background:#fff;color:var(--ink);padding:14px 16px;margin:10px 0;border:3px solid var(--ink);border-radius:18px;box-shadow:3px 4px 0 var(--ink)}
+  .opt.right{background:var(--green)} .opt.wrong{background:#ff9b8a}
+  .score{display:flex;gap:12px;margin:8px 0 6px}
+  .pl{flex:1;background:#fff;padding:10px 12px;text-align:center}
+  .pl.turn{background:var(--yellow)}
+  .pl .n{font-weight:800;font-size:14px} .pl .s{font-size:28px;font-weight:900}
+  .back{font:inherit;font-weight:900;font-size:16px;background:#fff;padding:8px 16px;border:2.5px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+  .timer{height:16px;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden;margin:10px 0}
+  .timer i{display:block;height:100%;background:var(--orange);width:100%;transition:width .25s linear}
+  .big{font-size:70px;text-align:center;line-height:1.1}
   .center{text-align:center}
-  .hint{font-size:14px;color:#f3d6ea;opacity:.8;text-align:center}
+  .tag{font-family:ui-monospace,"Courier New",monospace;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+  .taboo{list-style:none;padding:0;margin:14px 0 0}
+  .taboo li{background:#ffe1d8;border:2.5px solid var(--ink);border-radius:14px;padding:8px;margin:8px 0;font-weight:900;text-align:center}
+  .rules{background:#fff;padding:18px;margin:14px 0}
+  .rules li{margin:6px 0;font-weight:600}
+  input{width:100%;font:inherit;font-size:20px;font-weight:800;padding:14px 16px;border:3px solid var(--ink);border-radius:18px;margin:8px 0 14px;background:#fff;color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+  label{font-weight:800}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:3px solid var(--ink);display:flex;justify-content:space-around;padding:10px 8px 14px;z-index:5}
+  .nav button{font:inherit;background:none;border:0;color:var(--muted);font-weight:900;font-size:15px;padding:8px 18px;border-radius:99px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .nav button.on{background:var(--yellow);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .nav svg{width:24px;height:24px}
+  /* tam ekran oyunlar (alnında, sıcak patates) */
+  .full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:8}
+  .full .word{font-size:clamp(40px,13vw,86px);font-weight:900;line-height:1.05;letter-spacing:-1px;word-break:break-word}
+  .full .small{font-size:20px;font-weight:800}
+  .full .hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-weight:900;font-size:22px}
+  .full .tapzones{position:absolute;bottom:20px;left:18px;right:18px;display:flex;gap:12px}
+  .full .tapzones button{flex:1}
+  .bg-orange{background:var(--orange)!important} .bg-blue{background:var(--blue)!important} .bg-green{background:var(--green)!important}
+  .bg-yellow{background:var(--yellow)!important} .bg-pink{background:var(--pink)!important} .bg-purple{background:var(--purple)!important} .bg-white{background:#fff!important}
+  canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:20}
   .hidden{display:none}
-  canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
-  .tag{font-size:13px;font-weight:700;color:var(--pink);text-transform:uppercase;letter-spacing:1px}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+  .shake{animation:shake .25s infinite}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .pop{animation:pop .35s ease-out}
 </style>
 </head>
 <body>
 <canvas id="conf"></canvas>
 <div class="wrap" id="app"></div>
+<nav class="nav" id="nav">
+  <button id="nv-games" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Oyunlar</button>
+  <button id="nv-score" onclick="go('scores')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8 20h8"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Skor</button>
+  <button id="nv-players" onclick="go('players')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Oyuncular</button>
+</nav>
 
 <script>
 /* ======================= İÇERİK ======================= */
@@ -183,303 +214,421 @@ const THISTHAT = [
  ["Orka","Penguen"],["Komedi","Korku"],["Kumsalda gün batımı","Karlı dağ evi"]
 ];
 
-/* ======================= DURUM ======================= */
-const S = {
-  names:["Oyuncu 1","Oyuncu 2"], scores:[0,0], screen:"home", turn:0, view:null, timerId:null
+
+
+const ALNINDA = {
+ "Hayvanlar":["Zürafa","Penguen","Orka","Kanguru","Ahtapot","Fil","Kirpi","Panda","Timsah","Baykuş","Yunus","Deve","Papağan","Kaplumbağa","Tavşan","Maymun","Aslan","Arı","Kelebek","Flamingo","Koala","Yarasa","Sincap","Karınca","Köpekbalığı"],
+ "Meslekler":["Doktor","Aşçı","Pilot","İtfaiyeci","Öğretmen","Dişçi","Berber","Garson","Polis","Kuaför","Ressam","Astronot","Fotoğrafçı","Çiftçi","Hakem","Sihirbaz","Postacı","Terzi","Avukat","Mimar","Yazılımcı","Pastacı","Balıkçı","DJ","Palyaço"],
+ "Yiyecekler":["Pizza","Lahmacun","Simit","Mantı","Dondurma","Baklava","Pilav","Patlamış mısır","Hamburger","Sushi","Menemen","Çorba","Waffle","Pamuk şeker","Kumpir","Börek","Karpuz","Muz","Çikolata","Gözleme","Falafel","Humus","Kestane","Salata","Makarna"],
+ "Eşyalar":["Şemsiye","Diş fırçası","Buzdolabı","Kumanda","Saç kurutma makinesi","Ütü","Gözlük","Bavul","Yastık","Ayna","Makas","Mum","Saat","Anahtar","Çaydanlık","Süpürge","Kulaklık","Bisiklet","Battaniye","Fener","Cüzdan","Tava","Merdiven","Kalem","Çamaşır makinesi"],
+ "Hareketler":["Dans etmek","Yüzmek","Uyumak","Diş fırçalamak","Selfie çekmek","Bulaşık yıkamak","Kayak yapmak","Şarkı söylemek","Ağlamak","Hapşırmak","Esnemek","Gitar çalmak","Koşmak","Yemek yapmak","Araba sürmek","Balık tutmak","Ütü yapmak","Kar topu atmak","Saç taramak","Çay demlemek","Halay çekmek","Uçurtma uçurmak","Kitap okumak","Telefonla konuşmak","Makyaj yapmak"]
 };
-function save(){ try{localStorage.setItem("qg",JSON.stringify({names:S.names,scores:S.scores}))}catch(e){} }
-function load(){ try{const d=JSON.parse(localStorage.getItem("qg")||"null"); if(d){S.names=d.names;S.scores=d.scores}}catch(e){} }
+
+const POTATO = [
+ "Bir meyve","Bir ülke","Bir hayvan","Bir renk","Türkiye'den bir şehir","Bir meslek","Mutfakta bulunan bir şey",
+ "Bir film adı","Bir şarkıcı","Bir sebze","Bir spor dalı","Bir marka","Bir çizgi film karakteri","Denizde yaşayan bir canlı",
+ "Bir tatlı","Bir içecek","Bir müzik aleti","Okulda bulunan bir şey","Bir vücut parçası","Bir giysi",
+ "'K' harfiyle başlayan bir kelime","'S' harfiyle başlayan bir isim","Bir kahvaltılık","Bir oyun","Bir başkent",
+ "Kışın kullanılan bir şey","Banyoda bulunan bir şey","Bir duygu","Bir çiçek","Bir taşıt","Bir süper kahraman",
+ "Bir dizi adı","Bir baharat","Bir böcek","Bir mobilya","Bir masal kahramanı","Plajda bulunan bir şey","Bir dil"
+];
+
+/* ======================= YÜZLER (SVG) ======================= */
+const FACE = {
+ sun:`<svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="32" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5"/><ellipse cx="28" cy="34" rx="4" ry="6" fill="#1E1A17"/><ellipse cx="46" cy="34" rx="4" ry="6" fill="#1E1A17"/></svg>`,
+ square:`<svg width="64" height="64" viewBox="0 0 64 64"><rect x="7" y="7" width="50" height="50" rx="12" fill="#77DD8F" stroke="#1E1A17" stroke-width="3.5" transform="rotate(-8 32 32)"/><circle cx="24" cy="27" r="4" fill="#1E1A17"/><circle cx="40" cy="25" r="4" fill="#1E1A17"/><path d="M27 40l8 6M35 40l-8 6" stroke="#1E1A17" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+ potato:`<svg width="68" height="64" viewBox="0 0 68 64"><path d="M12 40c-6-14 6-30 22-30s28 10 24 26-18 22-30 20S15 47 12 40z" fill="#E8B566" stroke="#1E1A17" stroke-width="3.5"/><circle cx="28" cy="32" r="3.6" fill="#1E1A17"/><circle cx="42" cy="31" r="3.6" fill="#1E1A17"/><path d="M30 42q6 4 12 0" stroke="#1E1A17" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 4q3 5 0 9M34 2q3 5 0 9M46 4q3 5 0 9" stroke="#1E1A17" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+ diamond:`<svg width="66" height="66" viewBox="0 0 66 66"><rect x="14" y="14" width="38" height="38" rx="9" fill="#2F86E6" stroke="#1E1A17" stroke-width="3.5" transform="rotate(45 33 33)"/><ellipse cx="27" cy="33" rx="3.5" ry="5" fill="#1E1A17"/><ellipse cx="39" cy="33" rx="3.5" ry="5" fill="#1E1A17"/></svg>`,
+ heart:`<svg width="70" height="64" viewBox="0 0 70 64"><path d="M35 58 L11 34 C3 26 4 13 13 8 C21 3 29 6 35 14 C41 6 49 3 57 8 C66 13 67 26 59 34 Z" fill="#FF7FB5" stroke="#1E1A17" stroke-width="3.5"/><ellipse cx="27" cy="27" rx="3.5" ry="5" fill="#1E1A17"/><ellipse cx="43" cy="27" rx="3.5" ry="5" fill="#1E1A17"/></svg>`,
+ bubble:`<svg width="72" height="62" viewBox="0 0 72 62"><path d="M8 10h56a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H30l-12 11v-11H8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" fill="#fff" stroke="#1E1A17" stroke-width="3.5"/><circle cx="26" cy="28" r="3.6" fill="#1E1A17"/><circle cx="46" cy="28" r="3.6" fill="#1E1A17"/></svg>`,
+ scale:`<svg width="70" height="62" viewBox="0 0 70 62"><path d="M35 8v44M18 54h34M10 18h50" stroke="#1E1A17" stroke-width="3.5" stroke-linecap="round"/><path d="M4 36l8-18 8 18a8 6 0 0 1-16 0zM50 36l8-18 8 18a8 6 0 0 1-16 0z" fill="#F8C73C" stroke="#1E1A17" stroke-width="3"/></svg>`,
+ star:`<svg width="74" height="72" viewBox="0 0 74 72"><path d="M37 5l9 20 22 2-16 15 5 22-20-11-20 11 5-22L6 27l22-2z" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="31" cy="36" rx="3.2" ry="4.6" fill="#1E1A17"/><ellipse cx="43" cy="36" rx="3.2" ry="4.6" fill="#1E1A17"/></svg>`,
+ flame:`<svg width="64" height="72" viewBox="0 0 64 72"><path d="M32 4c4 14 22 20 22 40a22 22 0 0 1-44 0c0-12 8-16 10-26 6 6 6 12 6 12s4-10 6-26z" fill="#F4623A" stroke="#1E1A17" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="26" cy="46" rx="3.2" ry="4.6" fill="#1E1A17"/><ellipse cx="38" cy="46" rx="3.2" ry="4.6" fill="#1E1A17"/></svg>`
+};
+
+const GAMES = [
+ {id:"alninda", t:"Alnında", tags:["alnına koy","2 kişi"], bg:"orange", face:"sun", wide:true, rot:"r1",
+  rules:["Telefonu alnına koy, ekran karşıya baksın.","Partnerin ekrandaki kelimeyi kelimenin kendisini söylemeden anlatsın.","Bildin mi? Telefonu <b>aşağı eğ</b>. Pas mı? <b>Yukarı kaldır</b>.","Eğme çalışmazsa alttaki büyük düğmeleri kullanın.","60 saniyede en çok bilen kazanır!"]},
+ {id:"taboo", t:"Yasaklı Kelimeler", tags:["elden ele"], bg:"blue", face:"square", rot:"r2",
+  rules:["Anlatan telefonu tutar, sadece o görür.","Kelimeyi alttaki yasaklı kelimeleri kullanmadan anlat.","Bilinirse Doğru (+5), yasaklı kelime ağzından kaçarsa Tabu (−5).","60 saniye sonra sıra diğerine geçer."]},
+ {id:"potato", t:"Sıcak Patates", tags:["elden ele"], bg:"green", face:"potato", dark:true, rot:"r3",
+  rules:["Ekranda bir kategori çıkar: mesela “Bir meyve”.","Telefonu tutan, o kategoriden bir şey söyler ve PAS'a basıp telefonu diğerine verir.","Aynı şeyi iki kez söylemek yasak!","Patates gizli bir sürede patlar. Patladığında telefon kimdeyse o kaybeder, diğerine +10."]},
+ {id:"quiz", t:"Bilgi Yarışması", tags:["süreli"], bg:"yellow", face:"diamond", dark:true, rot:"r2",
+  rules:["Sırayla 10 soru, her soruya 20 saniye.","Doğru cevap +10, hızlı cevaba bonus puan."]},
+ {id:"tt", t:"Bu mu O mu?", tags:["gizli"], bg:"pink", face:"scale", dark:true, rot:"r1",
+  rules:["Biri gizlice partnerinin hangisini seçeceğini tahmin eder.","Sonra telefonu partnerine verir, o seçer.","Tahmin tutarsa +5."]},
+ {id:"emoji", t:"Emoji Tahmin", tags:["hızlı"], bg:"purple", face:"star", rot:"r3",
+  rules:["Emojilerden filmi ya da atasözünü bulun.","İlk bilen yüksek sesle söylesin, kim bildiyse ona +10."]},
+ {id:"know", t:"Beni Tanıyor musun?", tags:["çift"], bg:"white", face:"bubble", dark:true, rot:"r2",
+  rules:["Sorudaki cevabı partnerin adına tahmin et.","Partnerin “doğru” derse +10."]},
+ {id:"td", t:"Doğruluk mu Cesaret mi", tags:["romantik","2 kişi"], bg:"blue", face:"flame", wide:true, rot:"r1",
+  rules:["Sırası gelen Doğruluk ya da Cesaret seçer.","Yaparsa +5, pas geçerse puan yok.","Tatlı ve romantik sorular, rahatsız edici bir şey yok 😇"]}
+];
+
+/* ======================= DURUM ======================= */
+const S = { names:["Oyuncu 1","Oyuncu 2"], scores:[0,0], screen:"home", view:null, timerId:null, cleanup:null };
+function save(){ try{localStorage.setItem("qg2",JSON.stringify({names:S.names,scores:S.scores}))}catch(e){} }
+function load(){ try{const d=JSON.parse(localStorage.getItem("qg2")||localStorage.getItem("qg")||"null"); if(d){S.names=d.names;S.scores=d.scores}}catch(e){} }
 load();
 
-const $app = document.getElementById("app");
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
-function stopTimer(){ if(S.timerId){clearInterval(S.timerId);S.timerId=null} }
+const $app=document.getElementById("app"), $nav=document.getElementById("nav");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const other=p=>1-p;
+function stopTimer(){ if(S.timerId){clearInterval(S.timerId);S.timerId=null} if(S.cleanup){S.cleanup();S.cleanup=null} }
 function add(p,n){ S.scores[p]=Math.max(0,S.scores[p]+n); save(); }
-function other(p){ return 1-p; }
+function vib(ms){ try{ if(window.Android&&Android.vibrate) Android.vibrate(ms); else if(navigator.vibrate) navigator.vibrate(ms);}catch(e){} }
 
-function scoreBar(turnIdx){
-  return `<div class="score">${[0,1].map(i=>`<div class="pl ${turnIdx===i?'turn':''}"><div class="n">${esc(S.names[i])}</div><div class="s">${S.scores[i]}</div></div>`).join("")}</div>`;
+/* basit ses efektleri */
+let AC=null;
+function beep(f=660,d=0.08,type="square",vol=0.15){
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(AC.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.stop(AC.currentTime+d+0.02);}catch(e){}
 }
-function topBar(title){
-  return `<div class="top"><button class="back" onclick="go('menu')">‹ Menü</button><span class="pill">${title}</span></div>`;
+const sfx={ ok:()=>{beep(880,.09,"triangle");setTimeout(()=>beep(1320,.12,"triangle"),90)}, no:()=>beep(200,.25,"sawtooth",.12),
+  tick:()=>beep(1000,.03,"square",.06), boom:()=>{beep(90,.6,"sawtooth",.25);beep(60,.8,"square",.2)} };
+
+function scoreBar(turn){
+  return `<div class="score">${[0,1].map(i=>`<div class="pl chunk ${turn===i?'turn':''}"><div class="n">${esc(S.names[i])}</div><div class="s">${S.scores[i]}</div></div>`).join("")}</div>`;
 }
+function head(title){
+  return `<div class="top"><button class="back" onclick="go('home')">‹ Oyunlar</button><span class="pill">${title}</span></div>`;
+}
+function setNav(which){ $nav.classList.toggle("hidden",!which);
+  ["games","score","players"].forEach(n=>document.getElementById("nv-"+n).classList.toggle("on",n===which)); }
 
-/* Android geri tuşu */
-window.handleBack = function(){
-  stopTimer();
-  if(S.screen==="home") return false;
-  if(S.screen==="menu"){ go("home"); return true; }
-  go("menu"); return true;
-};
-
+window.handleBack=function(){ if(S.screen==="home"){ stopTimer(); return false;} go("home"); return true; };
 function go(screen,arg){ stopTimer(); S.screen=screen; (SCREENS[screen])(arg); window.scrollTo(0,0); }
 
 /* ======================= EKRANLAR ======================= */
-const SCREENS = {
+const SCREENS={
 home(){
-  $app.innerHTML = `
-   <div style="margin-top:6vh" class="center"><div class="big">💘🎲</div><h1>Quiz Gecesi</h1>
-   <p class="sub">İki kişilik eğlenceli bilgi ve oyun gecesi</p></div>
+  setNav("games");
+  $app.innerHTML=`
+   <div class="top"><div class="logo">quizgecesi<i>.</i></div></div>
+   <div class="mono">Merhaba, ${esc(S.names[0])} & ${esc(S.names[1])}</div>
+   <h1>Ne oynuyoruz?</h1>
+   <div class="grid">${GAMES.map(g=>`
+     <div class="game chunk bg-${g.bg} ${g.wide?'wide':''} ${g.dark?'dark':''} ${g.rot}" onclick="go('intro','${g.id}')">
+       <div class="tags">${g.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
+       <div class="face">${FACE[g.face]}</div>
+       <div class="t">${g.t}</div>
+     </div>`).join("")}
+   </div>
+   <button class="btn chunk orange" style="margin-top:24px" onclick="go('final')">🏆 Geceyi bitir</button>`;
+},
+intro(id){
+  setNav(null);
+  const g=GAMES.find(x=>x.id===id);
+  $app.innerHTML=`${head(g.t)}
+   <div class="game chunk bg-${g.bg} wide ${g.dark?'dark':''}" style="min-height:150px">
+     <div>${g.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div><div class="face">${FACE[g.face]}</div>
+     <div class="t">${g.t}</div></div>
+   <div class="rules chunk"><div class="tag">Nasıl oynanır?</div><ol>${g.rules.map(r=>`<li>${r}</li>`).join("")}</ol></div>
+   ${scoreBar(-1)}
+   ${id==="alninda"?`<div class="tag" style="margin-top:16px">Kategori seç</div>
+     <div class="grid" style="margin-top:10px">${Object.keys(ALNINDA).map((c,i)=>`<button class="btn chunk ${["orange","blue","green","pink","white"][i%5]}" style="margin:0;font-size:17px" onclick="startAlninda('${c}')">${c}</button>`).join("")}
+     <button class="btn chunk yellow" style="margin:0;font-size:17px" onclick="startAlninda('Karışık')">Karışık 🎲</button></div>`
+   :`<button class="btn chunk ${g.bg==='yellow'?'orange':'yellow'}" onclick="go('${id}')">Başla ▶</button>`}`;
+},
+scores(){
+  setNav("score");
+  const [a,b]=S.scores, lead=a===b?"Berabere gidiyorsunuz 🤝":`${esc(S.names[a>b?0:1])} önde! 🔥`;
+  $app.innerHTML=`<div class="top"><div class="logo">skor<i>.</i></div></div>
+   <h1>${lead}</h1>${scoreBar(-1)}
+   <button class="btn chunk orange" onclick="go('final')">🏆 Geceyi bitir</button>
+   <button class="btn chunk white" onclick="if(confirmReset()){S.scores=[0,0];save();go('scores')}">Puanları sıfırla</button>`;
+},
+players(){
+  setNav("players");
+  $app.innerHTML=`<div class="top"><div class="logo">oyuncular<i>.</i></div></div>
+   <h1>Kim oynuyor?</h1>
    <label>1. oyuncu</label><input id="n1" maxlength="14" value="${esc(S.names[0])}">
    <label>2. oyuncu</label><input id="n2" maxlength="14" value="${esc(S.names[1])}">
-   <button class="btn" onclick="startGame()">Başlayalım ✨</button>
-   <button class="btn ghost" onclick="resetScores()">Puanları sıfırla</button>
-   <p class="hint" style="margin-top:auto">Puanlar telefonda saklanır, oyunu kapatsanız da kalır.</p>`;
-},
-menu(){
-  $app.innerHTML = `
-   <h2>Ne oynayalım?</h2>${scoreBar(-1)}
-   <div class="grid">
-    <div class="mode" onclick="go('quiz')"><div class="e">🧠</div><b>Bilgi Yarışması</b><small>10 soru, süreli</small></div>
-    <div class="mode" onclick="go('know')"><div class="e">💞</div><b>Beni Ne Kadar Tanıyorsun?</b><small>Tahmin et</small></div>
-    <div class="mode" onclick="go('emoji')"><div class="e">🎬</div><b>Emoji Tahmin</b><small>Film & atasözü</small></div>
-    <div class="mode" onclick="go('taboo')"><div class="e">🗣️</div><b>Anlat Bakalım</b><small>Tabu, 60 sn</small></div>
-    <div class="mode" onclick="go('td')"><div class="e">🔥</div><b>Doğruluk mu Cesaret mi</b><small>Tatlı & romantik</small></div>
-    <div class="mode" onclick="go('tt')"><div class="e">⚖️</div><b>Bu mu O mu?</b><small>Partnerini tahmin et</small></div>
-   </div>
-   <button class="btn gold" style="margin-top:16px" onclick="go('final')">🏆 Geceyi bitir</button>
-   <button class="btn ghost" onclick="go('home')">İsimleri değiştir</button>`;
+   <button class="btn chunk green" onclick="saveNames()">Kaydet ✓</button>`;
 },
 
-/* ---------- 1. Bilgi Yarışması ---------- */
-quiz(){
-  S.view = {qs: shuffle(QUIZ).slice(0,10), i:0, turn:0, locked:false};
-  renderQuiz();
-},
-
-/* ---------- 2. Beni ne kadar tanıyorsun ---------- */
-know(){
-  S.view = {qs: shuffle(KNOW), i:0, turn:0};
-  renderKnow();
-},
-
-/* ---------- 3. Emoji ---------- */
-emoji(){
-  S.view = {qs: shuffle(EMOJI), i:0, shown:false};
-  renderEmoji();
-},
-
-/* ---------- 4. Anlat bakalım ---------- */
-taboo(){
-  S.view = {deck: shuffle(TABOO), i:0, turn:0, phase:"ready", pts:0};
-  renderTaboo();
-},
-
-/* ---------- 5. Doğruluk / Cesaret ---------- */
-td(){
-  S.view = {turn: Math.floor(Math.random()*2), truth: shuffle(TRUTH), dare: shuffle(DARE), ti:0, di:0, card:null};
-  renderTD();
-},
-
-/* ---------- 6. Bu mu O mu ---------- */
-tt(){
-  S.view = {qs: shuffle(THISTHAT), i:0, turn:0, phase:"guess", guess:null};
-  renderTT();
-},
+/* ---- klasik modlar ---- */
+quiz(){ setNav(null); S.view={qs:shuffle(QUIZ).slice(0,10),i:0,turn:0,locked:false}; renderQuiz(); },
+know(){ setNav(null); S.view={qs:shuffle(KNOW),i:0,turn:0}; renderKnow(); },
+emoji(){ setNav(null); S.view={qs:shuffle(EMOJI),i:0,shown:false}; renderEmoji(); },
+taboo(){ setNav(null); S.view={deck:shuffle(TABOO),i:0,turn:0,phase:"ready",pts:0}; renderTaboo(); },
+td(){ setNav(null); S.view={turn:Math.floor(Math.random()*2),truth:shuffle(TRUTH),dare:shuffle(DARE),ti:0,di:0,card:null}; renderTD(); },
+tt(){ setNav(null); S.view={qs:shuffle(THISTHAT),i:0,turn:0,phase:"guess",guess:null}; renderTT(); },
+potato(){ setNav(null); S.view={phase:"ready",cats:shuffle(POTATO),ci:0,holder:Math.floor(Math.random()*2)}; renderPotato(); },
 
 final(){
-  const [a,b]=S.scores; let msg, emoji;
-  if(a===b){ msg="Berabere! Demek ki tam bir takımsınız 💞"; emoji="🤝"; }
-  else { const w=a>b?0:1; msg=`Gecenin şampiyonu: <b>${esc(S.names[w])}</b>!`; emoji="🏆"; }
-  $app.innerHTML = `
-   <div class="center" style="margin-top:8vh"><div class="big">${emoji}</div><h1>Gece bitti!</h1>
-   <p class="sub" style="font-size:20px">${msg}</p></div>
-   ${scoreBar(-1)}
-   <div class="card center"><div class="tag">Kaybedenin cezası</div>
+  setNav(null);
+  const [a,b]=S.scores; let msg,em;
+  if(a===b){msg="Berabere! Tam bir takımsınız 💞";em="🤝"} else {msg=`Gecenin şampiyonu: <b>${esc(S.names[a>b?0:1])}</b>!`;em="🏆"}
+  $app.innerHTML=`<div class="center" style="margin-top:6vh"><div class="big pop">${em}</div><h1>Gece bitti!</h1>
+   <p style="font-size:22px;font-weight:700">${msg}</p></div>${scoreBar(-1)}
+   <div class="card chunk center bg-pink"><div class="tag">Kaybedenin cezası</div>
    <div class="q" style="margin-top:8px">${esc(shuffle(["Yarın kahvaltıyı hazırlar ☕","Kazanana 5 dakika masaj yapar 💆","Bulaşıkları üstlenir 🍽️","Bir sonraki film seçimini kazanana bırakır 🎬","Kazanana tatlı bir sürpriz yapar 🍫"])[0])}</div></div>
-   <button class="btn" onclick="resetScores(true)">Yeni gece başlat</button>
-   <button class="btn ghost" onclick="go('menu')">Menüye dön</button>`;
-  confetti();
+   <button class="btn chunk yellow" onclick="S.scores=[0,0];save();go('home')">Yeni gece başlat</button>
+   <button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
+  confetti(); sfx.ok();
 }
 };
 
-/* ======================= MOD MANTIKLARI ======================= */
-function startGame(){
-  S.names=[document.getElementById("n1").value.trim()||"Oyuncu 1", document.getElementById("n2").value.trim()||"Oyuncu 2"];
-  save(); go("menu");
+function confirmReset(){ return true; }
+function saveNames(){
+  S.names=[document.getElementById("n1").value.trim()||"Oyuncu 1",document.getElementById("n2").value.trim()||"Oyuncu 2"];
+  save(); sfx.ok(); go("home");
 }
-function resetScores(toMenu){ S.scores=[0,0]; save(); toMenu?go("menu"):go("home"); }
+function endRound(title){
+  setNav(null);
+  $app.innerHTML=`${head("Tur bitti")}<div class="center"><div class="big pop">🎊</div><h2>${title}</h2></div>${scoreBar(-1)}
+   <button class="btn chunk yellow" onclick="go('home')">Başka oyuna geç</button>
+   <button class="btn chunk orange" onclick="go('final')">🏆 Geceyi bitir</button>`;
+  miniConfetti();
+}
 
-/* Bilgi yarışması */
-function renderQuiz(){
+/* ---------- ALNINDA (eğerek tahmin) ---------- */
+function startAlninda(cat){
+  const words = cat==="Karışık" ? shuffle(Object.values(ALNINDA).flat()) : shuffle(ALNINDA[cat]);
+  S.view={cat,words,i:0,turn:S.view&&S.view.alnTurn!=null?S.view.alnTurn:0,phase:"count",left:60,got:[],pass:[],armed:false};
+  S.screen="alninda"; setNav(null); renderAlninda(); alnCountdown();
+}
+function renderAlninda(){
   const v=S.view;
-  if(v.i>=v.qs.length){ return endRound("Bilgi Yarışması bitti!"); }
+  if(v.phase==="count"){
+    $app.innerHTML=`<div class="full bg-orange" style="color:#fff">
+      <div class="small">${esc(S.names[v.turn])}, telefonu alnına koy!</div>
+      <div class="word pop" id="cd" style="font-size:120px">3</div>
+      <div class="small">Ekran karşıya baksın 👀</div></div>`; return;
+  }
+  if(v.phase==="play"){
+    const w=v.words[v.i%v.words.length];
+    $app.innerHTML=`<div class="full bg-blue" id="aln" style="color:#fff">
+      <div class="hud"><span id="aT">${Math.ceil(v.left)}</span><span>✓ ${v.got.length}</span></div>
+      <div class="tag" style="color:#fff">${esc(v.cat)}</div>
+      <div class="word pop">${esc(w)}</div>
+      <div class="small" style="opacity:.85;margin-top:10px">⬇ bildin · ⬆ pas</div>
+      <div class="tapzones"><button class="btn chunk white" onclick="alnAct(false)">Pas</button><button class="btn chunk green" onclick="alnAct(true)">Doğru</button></div>
+    </div>`; return;
+  }
+  /* bitti */
+  const pts=v.got.length*5;
+  $app.innerHTML=`${head("Alnında")}${scoreBar(v.turn)}
+    <div class="card chunk center bg-yellow"><div class="big pop">⏰</div><div class="q">${esc(S.names[v.turn])}: ${v.got.length} doğru, +${pts} puan!</div></div>
+    <div class="card chunk"><div class="tag">Bilinenler</div><p style="font-weight:800">${v.got.map(esc).join(", ")||"—"}</p>
+    <div class="tag" style="margin-top:10px">Paslar</div><p class="muted">${v.pass.map(esc).join(", ")||"—"}</p></div>
+    <button class="btn chunk orange" onclick="S.view.alnTurn=1-S.view.turn;go('intro','alninda')">Sıra ${esc(S.names[other(v.turn)])}'da →</button>`;
+}
+function alnCountdown(){
+  let n=3; beep(600,.12,"triangle");
+  S.timerId=setInterval(()=>{ n--; const el=document.getElementById("cd");
+    if(n>0){ if(el){el.textContent=n;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")} beep(600,.12,"triangle"); }
+    else { stopTimer(); beep(1000,.2,"triangle"); vib(150); alnPlay(); } },1000);
+}
+function alnPlay(){
+  const v=S.view; v.phase="play"; v.left=60; v.armed=true; renderAlninda();
+  S.timerId=setInterval(()=>{ v.left-=0.25; const t=document.getElementById("aT"); if(t) t.textContent=Math.max(0,Math.ceil(v.left));
+    if(v.left<=10 && Math.abs(v.left-Math.round(v.left))<0.01) sfx.tick();
+    if(v.left<=0){ alnFinish(); } },250);
+  const onTilt=e=>{
+    if(e.beta==null) return; const b=e.beta;
+    if(!v.armed){ if(b>60&&b<120) v.armed=true; return; }
+    if(b>140||b<-150) { alnAct(true); v.armed=false; }      // ekran yere döndü → doğru
+    else if(b<35&&b>-30) { alnAct(false); v.armed=false; }   // ekran tavana döndü → pas
+  };
+  window.addEventListener("deviceorientation",onTilt);
+  const prev=S.cleanup; S.cleanup=()=>{ window.removeEventListener("deviceorientation",onTilt); if(prev) prev(); };
+}
+function alnAct(ok){
+  const v=S.view; if(v.phase!=="play") return;
+  const w=v.words[v.i%v.words.length];
+  (ok?v.got:v.pass).push(w); v.i++;
+  const el=document.getElementById("aln");
+  if(el){ el.className="full "+(ok?"bg-green":"bg-orange"); }
+  ok?sfx.ok():sfx.no(); vib(ok?80:200);
+  setTimeout(()=>{ if(S.view===v&&v.phase==="play") renderAlninda(); },450);
+}
+function alnFinish(){
+  const v=S.view; stopTimer(); v.phase="done"; add(v.turn,v.got.length*5); sfx.boom(); vib(400); renderAlninda(); miniConfetti();
+}
+
+/* ---------- SICAK PATATES ---------- */
+function renderPotato(){
+  const v=S.view;
+  if(v.phase==="ready"){
+    $app.innerHTML=`${head("Sıcak Patates")}${scoreBar(v.holder)}
+     <div class="card chunk center bg-green"><div style="display:flex;justify-content:center">${FACE.potato}</div>
+     <div class="q">Patates önce ${esc(S.names[v.holder])}'da!</div>
+     <p class="muted" style="color:#1E1A17">Kategoriden bir şey söyle, PAS'a bas, telefonu uzat. Patlamadan kurtul!</p></div>
+     <button class="btn chunk orange" onclick="potatoStart()">Patatesi ısıt 🔥</button>`; return;
+  }
+  if(v.phase==="play"){
+    if(v.ci>=v.cats.length){v.cats=shuffle(POTATO);v.ci=0}
+    $app.innerHTML=`<div class="full bg-green" id="pot">
+      <div class="tag">Kategori</div>
+      <div class="word" style="font-size:clamp(34px,10vw,62px);margin:8px 0 18px">${esc(v.cats[v.ci])}</div>
+      <div id="potFace" class="shake" style="transform-origin:center">${FACE.potato.replace('width="68" height="64"','width="150" height="140"')}</div>
+      <div class="small" style="margin-top:16px">Patates <b>${esc(S.names[v.holder])}</b>'da!</div>
+      <div class="tapzones"><button class="btn chunk orange" style="font-size:26px;padding:22px" onclick="potatoPass()">SÖYLEDİM, PAS! 🥔</button></div>
+    </div>`; return;
+  }
+  const loser=v.holder, winner=other(loser);
+  $app.innerHTML=`${head("Sıcak Patates")}${scoreBar(winner)}
+    <div class="card chunk center bg-orange" style="color:#fff"><div class="big pop">💥</div>
+    <div class="q">Patates ${esc(S.names[loser])}'ın elinde patladı!</div>
+    <p style="font-weight:800">${esc(S.names[winner])} +10 puan</p></div>
+    <button class="btn chunk yellow" onclick="S.view.phase='ready';S.view.holder=${loser};renderPotato()">Bir tur daha 🔁</button>
+    <button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
+}
+function potatoStart(){
+  const v=S.view; v.phase="play"; v.total=20+Math.random()*25; v.t=0; v.ci++; renderPotato();
+  let nextTick=0;
+  S.timerId=setInterval(()=>{ v.t+=0.05;
+    const frac=v.t/v.total, gap=Math.max(0.12, 1-frac*0.9);
+    if(v.t>=nextTick){ sfx.tick(); nextTick=v.t+gap; }
+    const f=document.getElementById("potFace"); if(f) f.style.animationDuration=Math.max(.08,.4-frac*.3)+"s";
+    if(v.t>=v.total){ stopTimer(); v.phase="boom"; add(other(v.holder),10); sfx.boom(); vib(600); renderPotato(); }
+  },50);
+}
+function potatoPass(){ const v=S.view; if(v.phase!=="play")return; v.holder=other(v.holder); vib(40); beep(520,.06,"triangle");
+  const el=document.querySelector("#pot .small"); if(el) el.innerHTML=`Patates <b>${esc(S.names[v.holder])}</b>'da!`; }
+
+/* ---------- BİLGİ YARIŞMASI ---------- */
+function renderQuiz(){
+  const v=S.view; if(v.i>=v.qs.length) return endRound("Bilgi Yarışması bitti!");
   const [q,opts]=v.qs[v.i]; v.locked=false; v.left=20;
-  $app.innerHTML = `${topBar("🧠 "+(v.i+1)+"/"+v.qs.length)}${scoreBar(v.turn)}
-   <p class="hint">Sıra <b>${esc(S.names[v.turn])}</b>'da · Hızlı cevap = bonus puan</p>
+  $app.innerHTML=`${head("🧠 "+(v.i+1)+"/"+v.qs.length)}${scoreBar(v.turn)}
+   <p class="mono center" style="font-size:12px">Sıra ${esc(S.names[v.turn])}'da · hızlı cevap = bonus</p>
    <div class="timer"><i id="tb"></i></div>
-   <div class="card"><div class="q">${esc(q)}</div>
-   ${opts.map((o,k)=>`<button class="opt" id="o${k}" onclick="answerQuiz(${k})">${esc(o)}</button>`).join("")}</div>
-   <div id="after"></div>`;
+   <div class="card chunk"><div class="q">${esc(q)}</div>
+   ${opts.map((o,k)=>`<button class="opt" id="o${k}" onclick="answerQuiz(${k})">${esc(o)}</button>`).join("")}</div><div id="after"></div>`;
   S.timerId=setInterval(()=>{ v.left-=0.25; const tb=document.getElementById("tb"); if(tb) tb.style.width=(v.left/20*100)+"%";
-    if(v.left<=0){ answerQuiz(-1); } },250);
+    if(v.left<=5&&Math.abs(v.left-Math.round(v.left))<0.01) sfx.tick(); if(v.left<=0) answerQuiz(-1); },250);
 }
 function answerQuiz(k){
-  const v=S.view; if(v.locked) return; v.locked=true; stopTimer();
-  const correct=v.qs[v.i][2];
-  document.getElementById("o"+correct).classList.add("right");
-  let txt;
-  if(k===correct){ const pts=10+Math.round(Math.max(0,v.left)/4); add(v.turn,pts); txt=`✅ Doğru! +${pts} puan`; }
-  else { if(k>=0) document.getElementById("o"+k).classList.add("wrong"); txt = k<0?"⏰ Süre doldu!":"❌ Yanlış!"; }
-  document.getElementById("after").innerHTML = `<p class="center" style="font-size:20px;font-weight:700">${txt}</p>
-    <button class="btn" onclick="nextQuiz()">Sıradaki soru →</button>`;
+  const v=S.view; if(v.locked)return; v.locked=true; stopTimer();
+  const c=v.qs[v.i][2]; document.getElementById("o"+c).classList.add("right"); let txt;
+  if(k===c){ const p=10+Math.round(Math.max(0,v.left)/4); add(v.turn,p); txt=`✅ Doğru! +${p}`; sfx.ok(); miniConfetti(); }
+  else { if(k>=0) document.getElementById("o"+k).classList.add("wrong"); txt=k<0?"⏰ Süre doldu!":"❌ Yanlış!"; sfx.no(); vib(150); }
+  document.getElementById("after").innerHTML=`<p class="center" style="font-size:22px;font-weight:900">${txt}</p><button class="btn chunk yellow" onclick="S.view.i++;S.view.turn=1-S.view.turn;renderQuiz()">Sıradaki soru →</button>`;
   document.querySelectorAll(".pl .s").forEach((el,i)=>el.textContent=S.scores[i]);
 }
-function nextQuiz(){ const v=S.view; v.i++; v.turn=other(v.turn); renderQuiz(); }
 
-/* Beni ne kadar tanıyorsun */
+/* ---------- BENİ TANIYOR MUSUN ---------- */
 function renderKnow(){
-  const v=S.view;
-  if(v.i>=v.qs.length){ v.qs=shuffle(KNOW); v.i=0; }
-  const guesser=v.turn, owner=other(v.turn);
-  $app.innerHTML = `${topBar("💞 Tanıyor musun?")}${scoreBar(guesser)}
-   <div class="card"><div class="tag">${esc(S.names[owner])} soruyor</div>
-   <div class="q" style="margin-top:8px">${esc(v.qs[v.i])}</div>
-   <p class="muted" style="margin-top:14px">${esc(S.names[guesser])}, ${esc(S.names[owner])}'ın cevabını tahmin et. ${esc(S.names[owner])} doğru mu karar versin!</p></div>
-   <div class="row"><button class="btn ok" onclick="knowRes(true)">Bildi ✅ +10</button>
-   <button class="btn no" onclick="knowRes(false)">Bilemedi ❌</button></div>
-   <button class="btn ghost" onclick="S.view.i++;renderKnow()">Bu soruyu geç</button>`;
+  const v=S.view; if(v.i>=v.qs.length){v.qs=shuffle(KNOW);v.i=0}
+  const g=v.turn,o=other(g);
+  $app.innerHTML=`${head("💬 Tanıyor musun?")}${scoreBar(g)}
+   <div class="card chunk"><div class="tag">${esc(S.names[o])} soruyor</div><div class="q" style="margin-top:8px">${esc(v.qs[v.i])}</div>
+   <p class="muted" style="margin-top:14px">${esc(S.names[g])}, ${esc(S.names[o])}'ın cevabını tahmin et. Doğru mu, ${esc(S.names[o])} karar versin!</p></div>
+   <div class="row"><button class="btn chunk green" onclick="knowRes(true)">Bildi ✅</button><button class="btn chunk orange" onclick="knowRes(false)">Bilemedi</button></div>
+   <button class="btn chunk white" onclick="S.view.i++;renderKnow()">Bu soruyu geç</button>`;
 }
-function knowRes(ok){ const v=S.view; if(ok){ add(v.turn,10); miniConfetti(); } v.i++; v.turn=other(v.turn); renderKnow(); }
+function knowRes(ok){ const v=S.view; if(ok){add(v.turn,10);sfx.ok();miniConfetti()}else sfx.no(); v.i++; v.turn=other(v.turn); renderKnow(); }
 
-/* Emoji tahmin */
+/* ---------- EMOJİ ---------- */
 function renderEmoji(){
-  const v=S.view;
-  if(v.i>=v.qs.length){ return endRound("Emojiler bitti!"); }
+  const v=S.view; if(v.i>=v.qs.length) return endRound("Emojiler bitti!");
   const [e,ans,cat]=v.qs[v.i];
-  $app.innerHTML = `${topBar("🎬 "+(v.i+1)+"/"+v.qs.length)}${scoreBar(-1)}
-   <p class="hint">İlk bilen kazanır! Cevabı yüksek sesle söyleyin.</p>
-   <div class="card center"><div class="tag">${esc(cat)}</div>
-   <div class="big" style="font-size:58px">${e}</div>
-   <div id="ans" class="${v.shown?'':'hidden'}"><div class="q">${esc(ans)}</div></div></div>
-   ${v.shown?`
-     <p class="hint">Kim bildi?</p>
-     <div class="row"><button class="btn ok" onclick="emojiRes(0)">${esc(S.names[0])}</button>
-     <button class="btn ok" onclick="emojiRes(1)">${esc(S.names[1])}</button></div>
-     <button class="btn ghost" onclick="emojiRes(-1)">Kimse bilemedi</button>`
-   :`<button class="btn" onclick="S.view.shown=true;renderEmoji()">Cevabı göster 👀</button>`}`;
+  $app.innerHTML=`${head("⭐ "+(v.i+1)+"/"+v.qs.length)}${scoreBar(-1)}
+   <div class="card chunk center bg-purple" style="color:#fff"><div class="tag">${esc(cat)}</div><div class="big" style="font-size:60px;margin:6px 0">${e}</div>
+   ${v.shown?`<div class="q pop">${esc(ans)}</div>`:""}</div>
+   ${v.shown?`<p class="mono center" style="font-size:12px">Kim bildi?</p>
+     <div class="row"><button class="btn chunk green" onclick="emojiRes(0)">${esc(S.names[0])}</button><button class="btn chunk green" onclick="emojiRes(1)">${esc(S.names[1])}</button></div>
+     <button class="btn chunk white" onclick="emojiRes(-1)">Kimse bilemedi</button>`
+   :`<button class="btn chunk yellow" onclick="S.view.shown=true;renderEmoji()">Cevabı göster 👀</button>`}`;
 }
-function emojiRes(p){ const v=S.view; if(p>=0){ add(p,10); miniConfetti(); } v.i++; v.shown=false; renderEmoji(); }
+function emojiRes(p){ const v=S.view; if(p>=0){add(p,10);sfx.ok();miniConfetti()} v.i++; v.shown=false; renderEmoji(); }
 
-/* Anlat bakalım */
+/* ---------- YASAKLI KELİMELER ---------- */
 function renderTaboo(){
   const v=S.view;
   if(v.phase==="ready"){
-    $app.innerHTML = `${topBar("🗣️ Anlat Bakalım")}${scoreBar(v.turn)}
-     <div class="card center"><div class="big">⏱️</div>
-     <div class="q">Sıra ${esc(S.names[v.turn])}'da!</div>
-     <p class="muted">60 saniyen var. Kelimeyi yasaklı kelimeleri kullanmadan anlat, ${esc(S.names[other(v.turn)])} tahmin etsin. Telefonu sadece sen gör!</p></div>
-     <button class="btn" onclick="tabooStart()">Başla</button>`;
-    return;
+    $app.innerHTML=`${head("Yasaklı Kelimeler")}${scoreBar(v.turn)}
+     <div class="card chunk center bg-blue" style="color:#fff"><div style="display:flex;justify-content:center">${FACE.square}</div>
+     <div class="q">Sıra ${esc(S.names[v.turn])}'da!</div><p style="font-weight:700">60 saniye. Telefonu sadece sen gör, ${esc(S.names[other(v.turn)])} tahmin etsin.</p></div>
+     <button class="btn chunk yellow" onclick="tabooStart()">Başla ▶</button>`; return;
   }
   if(v.phase==="play"){
-    if(v.i>=v.deck.length){ v.deck=shuffle(TABOO); v.i=0; }
+    if(v.i>=v.deck.length){v.deck=shuffle(TABOO);v.i=0}
     const [w,ban]=v.deck[v.i];
-    $app.innerHTML = `${topBar("🗣️ "+Math.ceil(v.left)+" sn")}
+    $app.innerHTML=`<div class="top"><button class="back" onclick="go('home')">‹ Oyunlar</button><span class="pill" id="tp">⏱ ${Math.ceil(v.left)} sn</span></div>
      <div class="timer"><i id="tb" style="width:${v.left/60*100}%"></i></div>
-     <p class="center" style="font-size:18px">Bu tur: <b>${v.pts}</b> puan</p>
-     <div class="card center"><div class="tag">Anlat</div><div class="q" style="font-size:32px;margin:6px 0">${esc(w)}</div>
+     <p class="center" style="font-size:18px;font-weight:800">Bu tur: ${v.pts} puan</p>
+     <div class="card chunk center"><div class="tag">Anlat</div><div class="q" style="font-size:36px;margin:6px 0">${esc(w)}</div>
      <ul class="taboo">${ban.map(b=>`<li>🚫 ${esc(b)}</li>`).join("")}</ul></div>
-     <div class="row"><button class="btn ok" onclick="tabooAct(5)">Doğru +5</button><button class="btn no" onclick="tabooAct(-5)">Tabu −5</button></div>
-     <button class="btn ghost" onclick="tabooAct(0)">Pas</button>`;
-    return;
+     <div class="row"><button class="btn chunk green" onclick="tabooAct(5)">Doğru +5</button><button class="btn chunk orange" onclick="tabooAct(-5)">Tabu −5</button></div>
+     <button class="btn chunk white" onclick="tabooAct(0)">Pas</button>`; return;
   }
-  /* done */
-  $app.innerHTML = `${topBar("🗣️ Süre bitti")}${scoreBar(v.turn)}
-   <div class="card center"><div class="big">⌛</div><div class="q">${esc(S.names[v.turn])} bu turda ${v.pts} puan topladı!</div></div>
-   <button class="btn" onclick="S.view.turn=1-S.view.turn;S.view.phase='ready';renderTaboo()">Sıra ${esc(S.names[other(v.turn)])}'da →</button>
-   <button class="btn ghost" onclick="go('menu')">Menüye dön</button>`;
+  $app.innerHTML=`${head("Süre bitti")}${scoreBar(v.turn)}
+   <div class="card chunk center bg-yellow"><div class="big pop">⌛</div><div class="q">${esc(S.names[v.turn])} bu turda ${v.pts} puan topladı!</div></div>
+   <button class="btn chunk blue" onclick="S.view.turn=1-S.view.turn;S.view.phase='ready';renderTaboo()">Sıra ${esc(S.names[other(v.turn)])}'da →</button>
+   <button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
 }
 function tabooStart(){
   const v=S.view; v.phase="play"; v.left=60; v.pts=0; renderTaboo();
   S.timerId=setInterval(()=>{ v.left-=0.25;
     const tb=document.getElementById("tb"); if(tb) tb.style.width=(v.left/60*100)+"%";
-    const pill=document.querySelector(".pill"); if(pill) pill.textContent="🗣️ "+Math.max(0,Math.ceil(v.left))+" sn";
-    if(v.left<=0){ stopTimer(); add(v.turn,v.pts); v.phase="done"; buzz(); renderTaboo(); } },250);
+    const tp=document.getElementById("tp"); if(tp) tp.textContent="⏱ "+Math.max(0,Math.ceil(v.left))+" sn";
+    if(v.left<=10&&Math.abs(v.left-Math.round(v.left))<0.01) sfx.tick();
+    if(v.left<=0){ stopTimer(); add(v.turn,v.pts); v.phase="done"; sfx.boom(); vib(400); renderTaboo(); } },250);
 }
-function tabooAct(n){ const v=S.view; v.pts=Math.max(0,v.pts+n); v.i++; renderTaboo(); }
+function tabooAct(n){ const v=S.view; v.pts=Math.max(0,v.pts+n); v.i++; n>0?sfx.ok():n<0?(sfx.no(),vib(150)):beep(400,.06); renderTaboo(); }
 
-/* Doğruluk mu cesaret mi */
+/* ---------- DOĞRULUK / CESARET ---------- */
 function renderTD(){
   const v=S.view;
   if(!v.card){
-    $app.innerHTML = `${topBar("🔥 Doğruluk / Cesaret")}${scoreBar(v.turn)}
-     <div class="card center"><div class="big">🎯</div><div class="q">Sıra ${esc(S.names[v.turn])}'da!</div>
-     <p class="muted">Seç bakalım...</p></div>
-     <div class="row"><button class="btn" onclick="tdPick('t')">Doğruluk 💬</button><button class="btn" onclick="tdPick('d')">Cesaret 😈</button></div>
-     <button class="btn ghost" onclick="tdPick(Math.random()<.5?'t':'d')">Şansa bırak 🎲</button>`;
-    return;
+    $app.innerHTML=`${head("Doğruluk / Cesaret")}${scoreBar(v.turn)}
+     <div class="card chunk center bg-blue" style="color:#fff"><div style="display:flex;justify-content:center">${FACE.flame}</div><div class="q">Sıra ${esc(S.names[v.turn])}'da!</div></div>
+     <div class="row"><button class="btn chunk yellow" onclick="tdPick('t')">Doğruluk 💬</button><button class="btn chunk orange" onclick="tdPick('d')">Cesaret 😈</button></div>
+     <button class="btn chunk white" onclick="tdPick(Math.random()<.5?'t':'d')">Şansa bırak 🎲</button>`; return;
   }
-  $app.innerHTML = `${topBar("🔥 Doğruluk / Cesaret")}${scoreBar(v.turn)}
-   <div class="card center"><div class="tag">${v.card.type==='t'?'Doğruluk':'Cesaret'}</div>
-   <div class="q" style="margin-top:10px">${esc(v.card.text)}</div></div>
-   <div class="row"><button class="btn ok" onclick="tdRes(true)">Yaptı ✅ +5</button><button class="btn no" onclick="tdRes(false)">Pas ❌</button></div>`;
+  $app.innerHTML=`${head("Doğruluk / Cesaret")}${scoreBar(v.turn)}
+   <div class="card chunk center ${v.card.type==='t'?'bg-yellow':'bg-orange'}" ${v.card.type==='d'?'style="color:#fff"':''}><div class="tag">${v.card.type==='t'?'Doğruluk':'Cesaret'}</div>
+   <div class="q pop" style="margin-top:10px">${esc(v.card.text)}</div></div>
+   <div class="row"><button class="btn chunk green" onclick="tdRes(true)">Yaptı ✅ +5</button><button class="btn chunk white" onclick="tdRes(false)">Pas</button></div>`;
 }
 function tdPick(t){ const v=S.view;
   if(t==='t'){ if(v.ti>=v.truth.length){v.truth=shuffle(TRUTH);v.ti=0} v.card={type:'t',text:v.truth[v.ti++]}; }
   else { if(v.di>=v.dare.length){v.dare=shuffle(DARE);v.di=0} v.card={type:'d',text:v.dare[v.di++]}; }
-  renderTD(); }
-function tdRes(ok){ const v=S.view; if(ok) add(v.turn,5); v.card=null; v.turn=other(v.turn); renderTD(); }
+  beep(700,.08,"triangle"); renderTD(); }
+function tdRes(ok){ const v=S.view; if(ok){add(v.turn,5);sfx.ok()} v.card=null; v.turn=other(v.turn); renderTD(); }
 
-/* Bu mu O mu */
+/* ---------- BU MU O MU ---------- */
 function renderTT(){
-  const v=S.view;
-  if(v.i>=v.qs.length){ v.qs=shuffle(THISTHAT); v.i=0; }
-  const [a,b]=v.qs[v.i], guesser=v.turn, picker=other(v.turn);
+  const v=S.view; if(v.i>=v.qs.length){v.qs=shuffle(THISTHAT);v.i=0}
+  const [a,b]=v.qs[v.i], g=v.turn, p=other(g);
   if(v.phase==="guess"){
-    $app.innerHTML = `${topBar("⚖️ Bu mu O mu?")}${scoreBar(guesser)}
-     <div class="card center"><div class="tag">${esc(S.names[guesser])} gizlice tahmin ediyor</div>
-     <div class="q" style="margin-top:8px">${esc(S.names[picker])} hangisini seçer?</div>
-     <p class="muted">${esc(S.names[picker])} bakmasın! 🙈</p></div>
-     <div class="row"><button class="btn" onclick="ttGuess(0)">${esc(a)}</button><button class="btn" onclick="ttGuess(1)">${esc(b)}</button></div>`;
+    $app.innerHTML=`${head("Bu mu O mu?")}${scoreBar(g)}
+     <div class="card chunk center bg-pink"><div class="tag">${esc(S.names[g])} gizlice tahmin ediyor</div>
+     <div class="q" style="margin-top:8px">${esc(S.names[p])} hangisini seçer?</div><p style="font-weight:700">${esc(S.names[p])} bakmasın! 🙈</p></div>
+     <div class="row"><button class="btn chunk white" onclick="ttGuess(0)">${esc(a)}</button><button class="btn chunk white" onclick="ttGuess(1)">${esc(b)}</button></div>`;
   } else if(v.phase==="pick"){
-    $app.innerHTML = `${topBar("⚖️ Bu mu O mu?")}${scoreBar(guesser)}
-     <div class="card center"><div class="big">📱➡️</div><div class="q">Telefonu ${esc(S.names[picker])}'a ver</div>
-     <p class="muted">${esc(S.names[picker])}, dürüstçe seç bakalım:</p></div>
-     <div class="row"><button class="btn" onclick="ttPick(0)">${esc(a)}</button><button class="btn" onclick="ttPick(1)">${esc(b)}</button></div>`;
+    $app.innerHTML=`${head("Bu mu O mu?")}${scoreBar(g)}
+     <div class="card chunk center bg-yellow"><div class="big">📱➡️</div><div class="q">Telefonu ${esc(S.names[p])}'a ver</div><p style="font-weight:700">Dürüstçe seç bakalım:</p></div>
+     <div class="row"><button class="btn chunk white" onclick="ttPick(0)">${esc(a)}</button><button class="btn chunk white" onclick="ttPick(1)">${esc(b)}</button></div>`;
   } else {
     const ok=v.guess===v.pick;
-    $app.innerHTML = `${topBar("⚖️ Bu mu O mu?")}${scoreBar(guesser)}
-     <div class="card center"><div class="big">${ok?'🎉':'😅'}</div>
-     <div class="q">${esc(S.names[picker])}: ${esc(v.pick===0?a:b)}</div>
-     <p class="muted">${esc(S.names[guesser])}'ın tahmini: ${esc(v.guess===0?a:b)}</p>
-     <p style="font-size:20px;font-weight:800">${ok?'Bildin! +5':'Bilemedin!'}</p></div>
-     <button class="btn" onclick="ttNext()">Sıradaki →</button>`;
-    if(ok) miniConfetti();
+    $app.innerHTML=`${head("Bu mu O mu?")}${scoreBar(g)}
+     <div class="card chunk center ${ok?'bg-green':'bg-orange'}" ${ok?'':'style="color:#fff"'}><div class="big pop">${ok?'🎉':'😅'}</div>
+     <div class="q">${esc(S.names[p])}: ${esc(v.pick===0?a:b)}</div><p style="font-weight:700">${esc(S.names[g])}'ın tahmini: ${esc(v.guess===0?a:b)}</p>
+     <p style="font-size:22px;font-weight:900">${ok?'Bildin! +5':'Bilemedin!'}</p></div>
+     <button class="btn chunk yellow" onclick="ttNext()">Sıradaki →</button>`;
   }
 }
-function ttGuess(k){ S.view.guess=k; S.view.phase="pick"; renderTT(); }
-function ttPick(k){ const v=S.view; v.pick=k; if(v.guess===k) add(v.turn,5); v.phase="reveal"; renderTT(); }
+function ttGuess(k){ S.view.guess=k; S.view.phase="pick"; beep(500,.05); renderTT(); }
+function ttPick(k){ const v=S.view; v.pick=k; const ok=v.guess===k; if(ok){add(v.turn,5);sfx.ok();miniConfetti()} else sfx.no(); v.phase="reveal"; renderTT(); }
 function ttNext(){ const v=S.view; v.i++; v.turn=other(v.turn); v.phase="guess"; v.guess=null; renderTT(); }
 
-function endRound(title){
-  $app.innerHTML = `${topBar("Tur bitti")}<div class="center"><div class="big">🎊</div><h2>${title}</h2></div>
-   ${scoreBar(-1)}
-   <button class="btn" onclick="go('menu')">Başka oyuna geç</button>
-   <button class="btn gold" onclick="go('final')">🏆 Geceyi bitir</button>`;
-  miniConfetti();
-}
-
-/* ======================= EFEKTLER ======================= */
-function buzz(){ try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){} }
-const cv=document.getElementById("conf"), cx=cv.getContext("2d"); let parts=[], raf=null;
-function sizeCv(){ cv.width=innerWidth; cv.height=innerHeight; } sizeCv(); addEventListener("resize",sizeCv);
-function burst(n){
-  const cols=["#ff5c9e","#ffc53d","#8b5cf6","#22c7a0","#ffffff"];
-  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,
-    s:Math.random()*6+4,c:cols[i%cols.length],r:Math.random()*6,life:120});
-  if(!raf) raf=requestAnimationFrame(tick);
-}
-function tick(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  parts.forEach(p=>{ p.vy+=.3; p.x+=p.vx; p.y+=p.vy; p.r+=.1; p.life--;
-    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
-  parts=parts.filter(p=>p.life>0&&p.y<cv.height+20);
-  if(parts.length){ raf=requestAnimationFrame(tick); } else { raf=null; cx.clearRect(0,0,cv.width,cv.height); }
-}
-function miniConfetti(){ burst(40); }
-function confetti(){ burst(120); setTimeout(()=>burst(80),400); }
+/* ======================= KONFETİ ======================= */
+const cv=document.getElementById("conf"),cx=cv.getContext("2d"); let parts=[],raf=null;
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight} sizeCv(); addEventListener("resize",sizeCv);
+function burst(n){ const cols=["#F4623A","#F8C73C","#2F86E6","#77DD8F","#FF7FB5","#1E1A17"];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*13,vy:Math.random()*-11-3,s:Math.random()*7+5,c:cols[i%cols.length],r:Math.random()*6,life:110});
+  if(!raf) raf=requestAnimationFrame(tick); }
+function tick(){ cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.r+=.12;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+20); if(parts.length) raf=requestAnimationFrame(tick); else {raf=null;cx.clearRect(0,0,cv.width,cv.height)} }
+function miniConfetti(){burst(40)} function confetti(){burst(120);setTimeout(()=>burst(80),400)}
 
 go("home");
 </script>

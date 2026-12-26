@@ -10,15 +10,24 @@ android {
         applicationId 'com.onur.quizgecesi'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '2.0'
+    }
+
+    // Sabit imza: her yeni sürüm eskisinin üzerine kurulur, puanlar silinmez
+    signingConfigs {
+        release {
+            storeFile file('quizgecesi.jks')
+            storePassword 'quizgecesi123'
+            keyAlias 'quizgecesi'
+            keyPassword 'quizgecesi123'
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            // Kendi telefonunda kurmak için debug anahtarıyla imzalanır
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
 

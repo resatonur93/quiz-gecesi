@@ -3,15 +3,19 @@
 İki kişilik quiz ve oyun gecesi uygulaması (Android).
 
 ## İçindeki oyunlar
+- 🟠 **Alnında**: Telefonu alnına koy, partnerin anlatsın; aşağı eğ = doğru, yukarı kaldır = pas (5 kategori)
+- 🥔 **Sıcak Patates**: Kategoriden bir şey söyle, pas ver; patates gizli bir sürede patlar
 - 🧠 **Bilgi Yarışması**: 10 soru, 20 saniye süre, hızlı cevaba bonus puan (48 soruluk havuz)
-- 💞 **Beni Ne Kadar Tanıyorsun?**: Partnerinin cevabını tahmin et, o onaylasın
+- 💞 **Beni Tanıyor musun?**: Partnerinin cevabını tahmin et, o onaylasın
 - 🎬 **Emoji Tahmin**: Film ve atasözü bulmacaları, ilk bilen kazanır
-- 🗣️ **Anlat Bakalım**: Tabu tarzı, 60 saniye, yasaklı kelimeler
+- 🗣️ **Yasaklı Kelimeler**: Tabu tarzı, 60 saniye
 - 🔥 **Doğruluk mu Cesaret mi**: Tatlı ve romantik sorular ve görevler
 - ⚖️ **Bu mu O mu?**: Partnerinin seçimini gizlice tahmin et
 - 🏆 **Geceyi bitir**: Kazanan, konfeti ve kaybedene tatlı bir ceza
 
-Puanlar telefonda saklanır. Geri tuşu oyundan menüye döner.
+Puanlar telefonda saklanır. Geri tuşu oyundan menüye döner. Sesli efektler ve titreşim var.
+
+APK sabit bir anahtarla imzalanır (`app/quizgecesi.jks`), yeni sürümler eskisinin üzerine kurulur.
 
 ## APK nasıl derlenir
 
