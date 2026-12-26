@@ -1,10 +1,13 @@
 # Kafa Kafaya 💘🎲
 
-İki kişilik parti ve quiz oyunu uygulaması (Android).
+2–8 kişilik parti ve quiz oyunu uygulaması (Android).
 
 **İçerik:** 176 bilgi sorusu, 70 'Beni tanıyor musun' sorusu, 70 emoji bulmacası, 102 yasaklı kelime kartı, 78 doğruluk/cesaret kartı, 60 'Bu mu O mu' ikilisi, 97 sıcak patates kategorisi, Alnında için 7 kategoride 300+ kelime.
 
 ## İçindeki oyunlar
+- 🕵️ **Casus Kim?** (3+ kişi): Herkes aynı yeri görür, biri casustur; sorgulayın ve oylayın
+- 👑 **Kim Daha Olası?** (3+ kişi): 3-2-1'de herkes birini gösterir, taç toplanır
+- ✋ **Ben Daha Önce Hiç...** (2+ kişi): Masum itiraf cümleleri
 - 🟠 **Alnında**: Telefonu alnına koy, partnerin anlatsın; aşağı eğ = doğru, yukarı kaldır = pas (7 kategori + karışık)
 - 🥔 **Sıcak Patates**: Kategoriden bir şey söyle, pas ver; patates gizli bir sürede patlar
 - 🧠 **Bilgi Yarışması**: 10 soru, 20 saniye süre, hızlı cevaba bonus puan (48 soruluk havuz)

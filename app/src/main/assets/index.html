@@ -46,7 +46,8 @@
   .score{display:flex;gap:12px;margin:8px 0 6px}
   .pl{flex:1;background:#fff;padding:10px 12px;text-align:center}
   .pl.turn{background:var(--yellow)}
-  .pl .n{font-weight:800;font-size:14px} .pl .s{font-size:28px;font-weight:900}
+  .pl .n{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .pl .s{font-size:28px;font-weight:900}
+  .score.many{flex-wrap:wrap;gap:8px} .score.many .pl{flex:1 1 calc(25% - 8px);min-width:70px;padding:6px 4px;border-radius:16px} .score.many .pl .s{font-size:20px} .score.many .pl .n{font-size:12px}
   .back{font:inherit;font-weight:900;font-size:16px;background:#fff;padding:8px 16px;border:2.5px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
   .timer{height:16px;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden;margin:10px 0}
   .timer i{display:block;height:100%;background:var(--orange);width:100%;transition:width .25s linear}
@@ -493,6 +494,33 @@ POTATO.push(
 })();
 
 
+const PLACES = ["Hastane","Okul","Plaj","Uçak","Restoran","Sinema","Kütüphane","Düğün salonu","Lunapark","Uzay istasyonu","Korsan gemisi",
+ "Polis karakolu","Süpermarket","Otel","Spor salonu","Hayvanat bahçesi","Müze","Kamp alanı","Tren","Kayak merkezi","Berber","Banka","Fırın",
+ "Stadyum","Konser","Denizaltı","Issız ada","Çiftlik","Kale","Havalimanı","Metro","Kafe","Eczane","Sirk","Saray","Hamam","Pazar yeri",
+ "Dondurmacı","Ofis","Laboratuvar","Kuaför","Yat","Bowling salonu","Akvaryum","Veteriner","Kreş","Karaoke bar","Otobüs terminali","Orman"];
+const LIKELY = ["Kim daha çok geç kalır?","Kim bir gün ünlü olur?","Kim zombi kıyametinde ilk ölür?","Kim telefonunu en çok kaybeder?",
+ "Kim bir filmi izlerken ağlar?","Kim en komik dans eder?","Kim yemek yaparken mutfağı yakar?","Kim en çok selfie çeker?","Kim 100 yaşına kadar yaşar?",
+ "Kim bir sınavı son gece çalışarak geçer?","Kim en çok alışveriş yapar?","Kim sabah alarmı en çok erteler?","Kim bir gün dünya turuna çıkar?",
+ "Kim kendi şakasına en çok güler?","Kim bir yarışma programını kazanır?","Kim en iyi sır tutar?","Kim en kötü sır tutar?","Kim bir hayvanla konuşur?",
+ "Kim yanlış kişiye mesaj atar?","Kim en çok kahve içer?","Kim en uzun duş alır?","Kim bir korku filminde ilk çığlığı atar?","Kim en çok dizi bitirir?",
+ "Kim bir gün kendi işini kurar?","Kim en romantiktir?","Kim doğum günlerini unutur?","Kim en iyi hediyeyi alır?","Kim karaokede mikrofonu bırakmaz?",
+ "Kim tatlıya hayır diyemez?","Kim en çok kedi videosu izler?","Kim bir tartışmayı asla kaybetmez?","Kim bir gün kitap yazar?","Kim en hızlı uyuyakalır?",
+ "Kim yolda en çok kaybolur?","Kim bir yabancıyla en kolay arkadaş olur?","Kim en çok emoji kullanır?","Kim bir gün Norveç'e taşınır?","Kim en çok plan yapar?",
+ "Kim her şeyi son dakikaya bırakır?","Kim bir gün TV'ye çıkar?","Kim bir partide ilk dansı başlatır?","Kim en kötü şakaları yapar?","Kim bir bebeği en iyi uyutur?"];
+const NEVER = ["Ben daha önce hiç uçağa binmedim.","Ben daha önce hiç denize girmedim.","Ben daha önce hiç bir yarışma kazanmadım.","Ben daha önce hiç bir konsere gitmedim.",
+ "Ben daha önce hiç yanlış kişiye mesaj atmadım.","Ben daha önce hiç bir dizi için sabahlamadım.","Ben daha önce hiç kendi saçımı kesmedim.","Ben daha önce hiç kamp yapmadım.",
+ "Ben daha önce hiç bir hayvanı kurtarmadım.","Ben daha önce hiç kar topu savaşı yapmadım.","Ben daha önce hiç bir yemeği yakmadım.","Ben daha önce hiç karaoke yapmadım.",
+ "Ben daha önce hiç bir filmde ağlamadım.","Ben daha önce hiç bir yabancıyla dans etmedim.","Ben daha önce hiç otobüste/metroda uyuyakalıp durağı kaçırmadım.",
+ "Ben daha önce hiç bir doğum gününü unutmadım.","Ben daha önce hiç gizlice birinin tatlısını yemedim.","Ben daha önce hiç bir ünlüyle fotoğraf çektirmedim.",
+ "Ben daha önce hiç el yazısıyla mektup yazmadım.","Ben daha önce hiç gün doğumunu izlemedim.","Ben daha önce hiç bir enstrüman çalmayı denemedim.",
+ "Ben daha önce hiç ata binmedim.","Ben daha önce hiç bir kitabı tek günde bitirmedim.","Ben daha önce hiç bir maratona/koşuya katılmadım.",
+ "Ben daha önce hiç bir şakayla birini kandırmadım.","Ben daha önce hiç bir tatlıyı sıfırdan yapmadım.","Ben daha önce hiç bir bitkiyi kurutmadım.",
+ "Ben daha önce hiç telefonumu suya düşürmedim.","Ben daha önce hiç yolda kaybolmadım.","Ben daha önce hiç bir şarkıyı sözlerini yanlış bilerek bağıra bağıra söylemedim.",
+ "Ben daha önce hiç pijamayla dışarı çıkmadım.","Ben daha önce hiç bir oyunda hile yapmadım.","Ben daha önce hiç bir sınavda kopya çekmeyi düşünmedim.",
+ "Ben daha önce hiç bir kediyle sohbet etmedim.","Ben daha önce hiç bir dondurmayı yere düşürmedim.","Ben daha önce hiç yağmurda dans etmedim.",
+ "Ben daha önce hiç bir otelde bir şey unutmadım.","Ben daha önce hiç anahtarımı içeride unutup kapıda kalmadım.","Ben daha önce hiç tek başıma sinemaya gitmedim.",
+ "Ben daha önce hiç bir yemeği beğenmiş gibi yapmadım.","Ben daha önce hiç bir şarkıyı 50 kez üst üste dinlemedim.","Ben daha önce hiç denizde balık tutmadım."];
+
 /* ======================= YÜZLER (SVG) ======================= */
 const FACE = {
  sun:`<svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="32" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5"/><ellipse cx="28" cy="34" rx="4" ry="6" fill="#1E1A17"/><ellipse cx="46" cy="34" rx="4" ry="6" fill="#1E1A17"/></svg>`,
@@ -503,38 +531,49 @@ const FACE = {
  bubble:`<svg width="72" height="62" viewBox="0 0 72 62"><path d="M8 10h56a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H30l-12 11v-11H8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" fill="#fff" stroke="#1E1A17" stroke-width="3.5"/><circle cx="26" cy="28" r="3.6" fill="#1E1A17"/><circle cx="46" cy="28" r="3.6" fill="#1E1A17"/></svg>`,
  scale:`<svg width="70" height="62" viewBox="0 0 70 62"><path d="M35 8v44M18 54h34M10 18h50" stroke="#1E1A17" stroke-width="3.5" stroke-linecap="round"/><path d="M4 36l8-18 8 18a8 6 0 0 1-16 0zM50 36l8-18 8 18a8 6 0 0 1-16 0z" fill="#F8C73C" stroke="#1E1A17" stroke-width="3"/></svg>`,
  star:`<svg width="74" height="72" viewBox="0 0 74 72"><path d="M37 5l9 20 22 2-16 15 5 22-20-11-20 11 5-22L6 27l22-2z" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="31" cy="36" rx="3.2" ry="4.6" fill="#1E1A17"/><ellipse cx="43" cy="36" rx="3.2" ry="4.6" fill="#1E1A17"/></svg>`,
+ spy:`<svg width="78" height="70" viewBox="0 0 78 70"><path d="M10 30h58l-6-20c-1-4-5-5-9-3l-14 5-14-5c-4-2-8-1-9 3z" fill="#1E1A17"/><rect x="4" y="28" width="70" height="7" rx="3.5" fill="#1E1A17"/><circle cx="39" cy="46" r="20" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5"/><rect x="22" y="38" width="14" height="9" rx="4" fill="#1E1A17"/><rect x="42" y="38" width="14" height="9" rx="4" fill="#1E1A17"/><path d="M36 42h6" stroke="#1E1A17" stroke-width="3"/></svg>`,
+ crown:`<svg width="78" height="66" viewBox="0 0 78 66"><path d="M10 22l14 14 15-26 15 26 14-14-6 36H16z" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5" stroke-linejoin="round"/><circle cx="10" cy="20" r="5" fill="#F4623A" stroke="#1E1A17" stroke-width="3"/><circle cx="39" cy="8" r="5" fill="#F4623A" stroke="#1E1A17" stroke-width="3"/><circle cx="68" cy="20" r="5" fill="#F4623A" stroke="#1E1A17" stroke-width="3"/><ellipse cx="32" cy="42" rx="3.2" ry="4.6" fill="#1E1A17"/><ellipse cx="46" cy="42" rx="3.2" ry="4.6" fill="#1E1A17"/></svg>`,
+ hand:`<svg width="64" height="74" viewBox="0 0 64 74"><path d="M16 40V18a5 5 0 0 1 10 0v16V10a5 5 0 0 1 10 0v24V14a5 5 0 0 1 10 0v26-14a5 5 0 0 1 10 0v24c0 14-10 22-22 22S10 64 6 54l-4-10a5 5 0 0 1 9-4z" fill="#fff" stroke="#1E1A17" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="28" cy="50" rx="3" ry="4.2" fill="#1E1A17"/><ellipse cx="40" cy="50" rx="3" ry="4.2" fill="#1E1A17"/></svg>`,
  flame:`<svg width="64" height="72" viewBox="0 0 64 72"><path d="M32 4c4 14 22 20 22 40a22 22 0 0 1-44 0c0-12 8-16 10-26 6 6 6 12 6 12s4-10 6-26z" fill="#F4623A" stroke="#1E1A17" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="26" cy="46" rx="3.2" ry="4.6" fill="#1E1A17"/><ellipse cx="38" cy="46" rx="3.2" ry="4.6" fill="#1E1A17"/></svg>`
 };
 
 const GAMES = [
- {id:"alninda", t:"Alnında", tags:["alnına koy","2 kişi"], bg:"orange", face:"sun", wide:true, rot:"r1",
+ {id:"spy", t:"Casus Kim?", tags:["grup","3+ kişi"], bg:"purple", face:"spy", wide:true, rot:"r2", min:3,
+  rules:["Telefon sırayla elden ele dolaşır, herkes gizlice kendi kartına bakar.","Biri hariç herkes aynı <b>yeri</b> görür. O biri <b>CASUS</b>'tur ve yeri bilmez.","Sırayla birbirinize o yerle ilgili sorular sorun. Casus çaktırmamaya çalışsın!","Süre bitince ya da hazır olunca casusu oylayın.","Casus yakalanırsa diğerleri +5; ama casus yeri tahmin ederse ya da yakalanmazsa casus +10."]},
+ {id:"likely", t:"Kim Daha Olası?", tags:["grup","3+ kişi"], bg:"yellow", face:"crown", dark:true, rot:"r3", min:3,
+  rules:["Ekranda bir soru çıkar: “Kim daha çok ... yapar?”","3'ten geriye sayılır, herkes aynı anda birini gösterir.","En çok oyu alan kişiyi seçin, ona bir taç 👑 gelir (puan değil, eğlence!).","En çok taç toplayan gecenin “en”i olur."]},
+ {id:"never", t:"Ben Daha Önce Hiç...", tags:["grup","2+ kişi"], bg:"green", face:"hand", dark:true, rot:"r1",
+  rules:["Ekranda “Ben daha önce hiç ...” diye bir cümle çıkar.","Bunu yapmış olan herkes yaptığını söyler (ya da bir parmağını indirir).","Hikâyesini anlatmak serbest, zorunlu değil 😄","Masum ve eğlenceli cümleler, utandırmak yok."]},
+ {id:"alninda", t:"Alnında", tags:["alnına koy","2+ kişi"], bg:"orange", face:"sun", wide:true, rot:"r1",
   rules:["Telefonu <b>yatay</b> tutup alnına koy, ekran karşıya baksın (ekran kendiliğinden yataya döner).","Partnerin ekrandaki kelimeyi kelimenin kendisini söylemeden anlatsın.","Bildin mi? Telefonu <b>aşağı eğ</b>. Pas mı? <b>Yukarı kaldır</b>.","Eğme çalışmazsa alttaki büyük düğmeleri kullanın.","60 saniyede en çok bilen kazanır!"]},
  {id:"taboo", t:"Yasaklı Kelimeler", tags:["elden ele"], bg:"blue", face:"square", rot:"r2",
   rules:["Anlatan telefonu tutar, sadece o görür.","Kelimeyi alttaki yasaklı kelimeleri kullanmadan anlat.","Bilinirse Doğru (+5), yasaklı kelime ağzından kaçarsa Tabu (−5).","60 saniye sonra sıra diğerine geçer."]},
  {id:"potato", t:"Sıcak Patates", tags:["elden ele"], bg:"green", face:"potato", dark:true, rot:"r3",
   rules:["Ekranda bir kategori çıkar: mesela “Bir meyve”.","Telefonu tutan, o kategoriden bir şey söyler, <b>ekranın herhangi bir yerine dokunur</b> ve telefonu diğerine verir.","Aynı şeyi iki kez söylemek yasak!","Patates gizli bir sürede patlar. Patladığında telefon kimdeyse o kaybeder, diğerine +10."]},
  {id:"quiz", t:"Bilgi Yarışması", tags:["süreli"], bg:"yellow", face:"diamond", dark:true, rot:"r2",
-  rules:["Sırayla 10 soru, her soruya 20 saniye.","Doğru cevap +10, hızlı cevaba bonus puan."]},
+  rules:["Sırayla sorular gelir (2 kişide 10, kalabalıkta kişi başı 4 soru), her soruya 20 saniye.","Doğru cevap +10, hızlı cevaba bonus puan."]},
  {id:"tt", t:"Bu mu O mu?", tags:["gizli"], bg:"pink", face:"scale", dark:true, rot:"r1",
   rules:["Biri gizlice partnerinin hangisini seçeceğini tahmin eder.","Sonra telefonu partnerine verir, o seçer.","Tahmin tutarsa +5."]},
  {id:"emoji", t:"Emoji Tahmin", tags:["hızlı"], bg:"purple", face:"star", rot:"r3",
   rules:["Emojilerden filmi ya da atasözünü bulun.","İlk bilen yüksek sesle söylesin, kim bildiyse ona +10."]},
  {id:"know", t:"Beni Tanıyor musun?", tags:["çift"], bg:"white", face:"bubble", dark:true, rot:"r2",
   rules:["Sorudaki cevabı partnerin adına tahmin et.","Partnerin “doğru” derse +10."]},
- {id:"td", t:"Doğruluk mu Cesaret mi", tags:["romantik","2 kişi"], bg:"blue", face:"flame", wide:true, rot:"r1",
+ {id:"td", t:"Doğruluk mu Cesaret mi", tags:["romantik","2+ kişi"], bg:"blue", face:"flame", wide:true, rot:"r1",
   rules:["Sırası gelen Doğruluk ya da Cesaret seçer.","Yaparsa +5, pas geçerse puan yok.","Tatlı ve romantik sorular, rahatsız edici bir şey yok 😇"]}
 ];
 
 /* ======================= DURUM ======================= */
 const S = { names:["Oyuncu 1","Oyuncu 2"], scores:[0,0], screen:"home", view:null, timerId:null, cleanup:null };
 function save(){ try{localStorage.setItem("qg2",JSON.stringify({names:S.names,scores:S.scores}))}catch(e){} }
-function load(){ try{const d=JSON.parse(localStorage.getItem("qg2")||localStorage.getItem("qg")||"null"); if(d){S.names=d.names;S.scores=d.scores}}catch(e){} }
+function load(){ try{const d=JSON.parse(localStorage.getItem("qg2")||localStorage.getItem("qg")||"null"); if(d&&Array.isArray(d.names)&&d.names.length>=2){S.names=d.names.slice(0,8);S.scores=S.names.map((_,i)=>+d.scores?.[i]||0)}}catch(e){} }
 load();
 
 const $app=document.getElementById("app"), $nav=document.getElementById("nav");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const other=p=>1-p;
+const N=()=>S.names.length;
+const other=p=>(p+1)%N();
+const rnd=()=>Math.floor(Math.random()*N());
 function stopTimer(){ if(S.timerId){clearInterval(S.timerId);S.timerId=null} if(S.cleanup){S.cleanup();S.cleanup=null} }
 function add(p,n){ S.scores[p]=Math.max(0,S.scores[p]+n); save(); }
 function setLandscape(on){ try{ if(window.Android&&Android.setLandscape) Android.setLandscape(!!on); }catch(e){} }
@@ -551,7 +590,8 @@ const sfx={ ok:()=>{beep(880,.09,"triangle");setTimeout(()=>beep(1320,.12,"trian
   tick:()=>beep(1000,.03,"square",.06), boom:()=>{beep(90,.6,"sawtooth",.25);beep(60,.8,"square",.2)} };
 
 function scoreBar(turn){
-  return `<div class="score">${[0,1].map(i=>`<div class="pl chunk ${turn===i?'turn':''}"><div class="n">${esc(S.names[i])}</div><div class="s">${S.scores[i]}</div></div>`).join("")}</div>`;
+  const sm=N()>3;
+  return `<div class="score ${sm?'many':''}">${S.names.map((n,i)=>`<div class="pl chunk ${turn===i?'turn':''}"><div class="n">${esc(n)}</div><div class="s">${S.scores[i]}</div></div>`).join("")}</div>`;
 }
 function head(title){
   return `<div class="top"><button class="back" onclick="go('home')">‹ Oyunlar</button><span class="pill">${title}</span></div>`;
@@ -560,7 +600,7 @@ function setNav(which){ $nav.classList.toggle("hidden",!which);
   ["games","score","players"].forEach(n=>document.getElementById("nv-"+n).classList.toggle("on",n===which)); }
 
 window.handleBack=function(){ if(S.screen==="home"){ stopTimer(); return false;} go("home"); return true; };
-function go(screen,arg){ stopTimer(); S.screen=screen; (SCREENS[screen])(arg); window.scrollTo(0,0); }
+function go(screen,arg){ stopTimer(); if(screen==='players') S.view=null; S.screen=screen; (SCREENS[screen])(arg); window.scrollTo(0,0); }
 
 /* ======================= EKRANLAR ======================= */
 const SCREENS={
@@ -568,7 +608,7 @@ home(){
   setNav("games");
   $app.innerHTML=`
    <div class="top"><div class="logo">kafakafaya<i>.</i></div></div>
-   <div class="mono">Merhaba, ${esc(S.names[0])} & ${esc(S.names[1])}</div>
+   <div class="mono">Merhaba, ${N()===2?esc(S.names[0])+' & '+esc(S.names[1]):N()+' oyuncu'}</div>
    <h1>Ne oynuyoruz?</h1>
    <div class="grid">${GAMES.map(g=>`
      <div class="game chunk bg-${g.bg} ${g.wide?'wide':''} ${g.dark?'dark':''} ${g.rot}" onclick="go('intro','${g.id}')">
@@ -591,43 +631,56 @@ intro(id){
    ${id==="alninda"?`<div class="tag" style="margin-top:16px">Kategori seç</div>
      <div class="grid" style="margin-top:10px">${Object.keys(ALNINDA).map((c,i)=>`<button class="btn chunk ${["orange","blue","green","pink","white"][i%5]}" style="margin:0;font-size:17px" onclick="startAlninda('${c}')">${c}</button>`).join("")}
      <button class="btn chunk yellow" style="margin:0;font-size:17px" onclick="startAlninda('Karışık')">Karışık 🎲</button></div>`
+   :(g.min&&N()<g.min)?`<div class="card chunk center bg-yellow"><div class="q">Bu oyun en az ${g.min} kişiyle oynanır</div><p style="font-weight:700">Şu an ${N()} oyuncu var.</p></div><button class="btn chunk white" onclick="go('players')">Oyuncu ekle →</button>`
    :`<button class="btn chunk ${g.bg==='yellow'?'orange':'yellow'}" onclick="go('${id}')">Başla ▶</button>`}`;
 },
 scores(){
   setNav("score");
-  const [a,b]=S.scores, lead=a===b?"Berabere gidiyorsunuz 🤝":`${esc(S.names[a>b?0:1])} önde! 🔥`;
+  const mx=Math.max(...S.scores), leaders=S.names.filter((_,i)=>S.scores[i]===mx);
+  const lead=leaders.length>1?"Başa baş gidiyorsunuz 🤝":`${esc(leaders[0])} önde! 🔥`;
   $app.innerHTML=`<div class="top"><div class="logo">skor<i>.</i></div></div>
    <h1>${lead}</h1>${scoreBar(-1)}
+   <div class="card chunk">${rankList()}</div>
    <button class="btn chunk orange" onclick="go('final')">🏆 Geceyi bitir</button>
-   <button class="btn chunk white" onclick="if(confirmReset()){S.scores=[0,0];save();go('scores')}">Puanları sıfırla</button>`;
+   <button class="btn chunk white" onclick="S.scores=S.names.map(()=>0);save();go('scores')">Puanları sıfırla</button>`;
 },
 players(){
   setNav("players");
+  const list=S.view&&S.view.editNames?S.view.editNames:S.names.slice();
+  S.view={editNames:list};
   $app.innerHTML=`<div class="top"><div class="logo">oyuncular<i>.</i></div></div>
-   <h1>Kim oynuyor?</h1>
-   <label>1. oyuncu</label><input id="n1" maxlength="14" value="${esc(S.names[0])}">
-   <label>2. oyuncu</label><input id="n2" maxlength="14" value="${esc(S.names[1])}">
-   <button class="btn chunk green" onclick="saveNames()">Kaydet ✓</button>`;
+   <h1>Kim oynuyor?</h1><p class="muted">2 ile 8 kişi arası. Grup oyunları için en az 3 kişi.</p>
+   ${list.map((n,i)=>`<div class="row" style="align-items:center;gap:10px">
+      <input class="pname" maxlength="14" value="${esc(n)}" placeholder="${i+1}. oyuncu" oninput="S.view.editNames[${i}]=this.value" style="flex:1">
+      ${list.length>2?`<button class="back" style="flex:0 0 auto;margin-bottom:6px" onclick="S.view.editNames.splice(${i},1);SCREENS.players()">✕</button>`:""}
+    </div>`).join("")}
+   ${list.length<8?`<button class="btn chunk white" onclick="S.view.editNames.push('');SCREENS.players();setTimeout(()=>{const a=document.querySelectorAll('.pname');a[a.length-1].focus()},50)">+ Oyuncu ekle</button>`:""}
+   <button class="btn chunk green" onclick="saveNames()">Kaydet ✓</button>
+   <p class="muted center" style="font-size:14px">İsim listesi değişince puanlar sıfırlanır.</p>`;
 },
 
 /* ---- klasik modlar ---- */
-quiz(){ setNav(null); S.view={qs:shuffle(QUIZ).slice(0,10),i:0,turn:0,locked:false}; renderQuiz(); },
+quiz(){ setNav(null); S.view={qs:shuffle(QUIZ).slice(0,N()===2?10:Math.min(4*N(),24)),i:0,turn:0,locked:false}; renderQuiz(); },
 know(){ setNav(null); S.view={qs:shuffle(KNOW),i:0,turn:0}; renderKnow(); },
 emoji(){ setNav(null); S.view={qs:shuffle(EMOJI),i:0,shown:false}; renderEmoji(); },
 taboo(){ setNav(null); S.view={deck:shuffle(TABOO),i:0,turn:0,phase:"ready",pts:0}; renderTaboo(); },
-td(){ setNav(null); S.view={turn:Math.floor(Math.random()*2),truth:shuffle(TRUTH),dare:shuffle(DARE),ti:0,di:0,card:null}; renderTD(); },
+td(){ setNav(null); S.view={turn:rnd(),truth:shuffle(TRUTH),dare:shuffle(DARE),ti:0,di:0,card:null}; renderTD(); },
 tt(){ setNav(null); S.view={qs:shuffle(THISTHAT),i:0,turn:0,phase:"guess",guess:null}; renderTT(); },
-potato(){ setNav(null); S.view={phase:"ready",cats:shuffle(POTATO),ci:0,holder:Math.floor(Math.random()*2)}; renderPotato(); },
+potato(){ setNav(null); S.view={phase:"ready",cats:shuffle(POTATO),ci:0,holder:rnd()}; renderPotato(); },
+
+spy(){ setNav(null); const spy=rnd(); S.view={phase:"pass",i:0,shown:false,spy,place:shuffle([...new Set(PLACES)])[0],first:rnd()}; renderSpy(); },
+likely(){ setNav(null); S.view={qs:shuffle(LIKELY),i:0,phase:"q",crowns:S.view&&S.view.crowns||S.names.map(()=>0)}; renderLikely(); },
+never(){ setNav(null); S.view={qs:shuffle(NEVER),i:0}; renderNever(); },
 
 final(){
   setNav(null);
-  const [a,b]=S.scores; let msg,em;
-  if(a===b){msg="Berabere! Tam bir takımsınız 💞";em="🤝"} else {msg=`Gecenin şampiyonu: <b>${esc(S.names[a>b?0:1])}</b>!`;em="🏆"}
+  const mx=Math.max(...S.scores), w=S.names.filter((_,i)=>S.scores[i]===mx); let msg,em;
+  if(w.length>1){msg=`Berabere: <b>${w.map(esc).join(", ")}</b> 🤝`;em="🤝"} else {msg=`Gecenin şampiyonu: <b>${esc(w[0])}</b>!`;em="🏆"}
   $app.innerHTML=`<div class="center" style="margin-top:6vh"><div class="big pop">${em}</div><h1>Gece bitti!</h1>
-   <p style="font-size:22px;font-weight:700">${msg}</p></div>${scoreBar(-1)}
+   <p style="font-size:22px;font-weight:700">${msg}</p></div><div class="card chunk">${rankList()}</div>
    <div class="card chunk center bg-pink"><div class="tag">Kaybedenin cezası</div>
    <div class="q" style="margin-top:8px">${esc(shuffle(["Yarın kahvaltıyı hazırlar ☕","Kazanana 5 dakika masaj yapar 💆","Bulaşıkları üstlenir 🍽️","Bir sonraki film seçimini kazanana bırakır 🎬","Kazanana tatlı bir sürpriz yapar 🍫"])[0])}</div></div>
-   <button class="btn chunk yellow" onclick="S.scores=[0,0];save();go('home')">Yeni gece başlat</button>
+   <button class="btn chunk yellow" onclick="S.scores=S.names.map(()=>0);save();go('home')">Yeni gece başlat</button>
    <button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
   confetti(); sfx.ok();
 }
@@ -635,8 +688,15 @@ final(){
 
 function confirmReset(){ return true; }
 function saveNames(){
-  S.names=[document.getElementById("n1").value.trim()||"Oyuncu 1",document.getElementById("n2").value.trim()||"Oyuncu 2"];
-  save(); sfx.ok(); go("home");
+  const nn=S.view.editNames.map((n,i)=>(n||"").trim()||`Oyuncu ${i+1}`);
+  const same=nn.length===S.names.length;
+  S.names=nn; if(!same) S.scores=nn.map(()=>0);
+  S.view=null; save(); sfx.ok(); go("home");
+}
+function rankList(){
+  const order=S.names.map((n,i)=>({n,s:S.scores[i]})).sort((a,b)=>b.s-a.s);
+  const medal=["🥇","🥈","🥉"];
+  return order.map((o,k)=>`<div style="display:flex;justify-content:space-between;padding:8px 2px;font-size:19px;font-weight:800;${k?'border-top:2px dashed #e3d9cb':''}"><span>${medal[k]||(k+1)+'.'} ${esc(o.n)}</span><span>${o.s}</span></div>`).join("");
 }
 function endRound(title){
   setNav(null);
@@ -678,7 +738,7 @@ function renderAlninda(){
     <div class="card chunk center bg-yellow"><div class="big pop">⏰</div><div class="q">${esc(S.names[v.turn])}: ${v.got.length} doğru, +${pts} puan!</div></div>
     <div class="card chunk"><div class="tag">Bilinenler</div><p style="font-weight:800">${v.got.map(esc).join(", ")||"—"}</p>
     <div class="tag" style="margin-top:10px">Paslar</div><p class="muted">${v.pass.map(esc).join(", ")||"—"}</p></div>
-    <button class="btn chunk orange" onclick="S.view.alnTurn=1-S.view.turn;go('intro','alninda')">Sıra ${esc(S.names[other(v.turn)])}'da →</button>`;
+    <button class="btn chunk orange" onclick="S.view.alnTurn=other(S.view.turn);go('intro','alninda')">Sıra ${esc(S.names[other(v.turn)])}'da →</button>`;
 }
 function alnCountdown(){
   let n=3; beep(600,.12,"triangle");
@@ -739,11 +799,11 @@ function renderPotato(){
       <div class="tapzones"><div class="pill" style="font-size:18px;padding:12px 18px;margin:0 auto">👆 Söyle ve ekrana dokun, pas!</div></div>
     </div>`; return;
   }
-  const loser=v.holder, winner=other(loser);
+  const loser=v.holder, winner=-1, gain=N()===2?10:5;
   $app.innerHTML=`${head("Sıcak Patates")}${scoreBar(winner)}
     <div class="card chunk center bg-orange" style="color:#fff"><div class="big pop">💥</div>
     <div class="q">Patates ${esc(S.names[loser])}'ın elinde patladı!</div>
-    <p style="font-weight:800">${esc(S.names[winner])} +10 puan</p></div>
+    <p style="font-weight:800">${N()===2?esc(S.names[other(loser)])+' +10 puan':'Diğer herkese +5 puan'}</p></div>
     <button class="btn chunk yellow" onclick="S.view.phase='ready';S.view.holder=${loser};renderPotato()">Bir tur daha 🔁</button>
     <button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
 }
@@ -754,7 +814,7 @@ function potatoStart(){
     const frac=v.t/v.total, gap=Math.max(0.12, 1-frac*0.9);
     if(v.t>=nextTick){ sfx.tick(); nextTick=v.t+gap; }
     const f=document.getElementById("potFace"); if(f) f.style.animationDuration=Math.max(.08,.4-frac*.3)+"s";
-    if(v.t>=v.total){ stopTimer(); v.phase="boom"; add(other(v.holder),10); sfx.boom(); vib(600); renderPotato(); }
+    if(v.t>=v.total){ stopTimer(); v.phase="boom"; S.names.forEach((_,i)=>{ if(i!==v.holder) add(i,N()===2?10:5); }); sfx.boom(); vib(600); renderPotato(); }
   },50);
 }
 function potatoPass(){ const v=S.view; if(v.phase!=="play")return;
@@ -780,7 +840,7 @@ function answerQuiz(k){
   const c=v.qs[v.i][2]; document.getElementById("o"+c).classList.add("right"); let txt;
   if(k===c){ const p=10+Math.round(Math.max(0,v.left)/4); add(v.turn,p); txt=`✅ Doğru! +${p}`; sfx.ok(); miniConfetti(); }
   else { if(k>=0) document.getElementById("o"+k).classList.add("wrong"); txt=k<0?"⏰ Süre doldu!":"❌ Yanlış!"; sfx.no(); vib(150); }
-  document.getElementById("after").innerHTML=`<p class="center" style="font-size:22px;font-weight:900">${txt}</p><button class="btn chunk yellow" onclick="S.view.i++;S.view.turn=1-S.view.turn;renderQuiz()">Sıradaki soru →</button>`;
+  document.getElementById("after").innerHTML=`<p class="center" style="font-size:22px;font-weight:900">${txt}</p><button class="btn chunk yellow" onclick="S.view.i++;S.view.turn=other(S.view.turn);renderQuiz()">Sıradaki soru →</button>`;
   document.querySelectorAll(".pl .s").forEach((el,i)=>el.textContent=S.scores[i]);
 }
 
@@ -804,7 +864,7 @@ function renderEmoji(){
    <div class="card chunk center bg-purple" style="color:#fff"><div class="tag">${esc(cat)}</div><div class="big" style="font-size:60px;margin:6px 0">${e}</div>
    ${v.shown?`<div class="q pop">${esc(ans)}</div>`:""}</div>
    ${v.shown?`<p class="mono center" style="font-size:12px">Kim bildi?</p>
-     <div class="row"><button class="btn chunk green" onclick="emojiRes(0)">${esc(S.names[0])}</button><button class="btn chunk green" onclick="emojiRes(1)">${esc(S.names[1])}</button></div>
+     <div class="grid">${S.names.map((n,i)=>`<button class="btn chunk green" style="margin:0" onclick="emojiRes(${i})">${esc(n)}</button>`).join("")}</div>
      <button class="btn chunk white" onclick="emojiRes(-1)">Kimse bilemedi</button>`
    :`<button class="btn chunk yellow" onclick="S.view.shown=true;renderEmoji()">Cevabı göster 👀</button>`}`;
 }
@@ -816,7 +876,7 @@ function renderTaboo(){
   if(v.phase==="ready"){
     $app.innerHTML=`${head("Yasaklı Kelimeler")}${scoreBar(v.turn)}
      <div class="card chunk center bg-blue" style="color:#fff"><div style="display:flex;justify-content:center">${FACE.square}</div>
-     <div class="q">Sıra ${esc(S.names[v.turn])}'da!</div><p style="font-weight:700">60 saniye. Telefonu sadece sen gör, ${esc(S.names[other(v.turn)])} tahmin etsin.</p></div>
+     <div class="q">Sıra ${esc(S.names[v.turn])}'da!</div><p style="font-weight:700">60 saniye. Telefonu sadece sen gör, ${N()===2?esc(S.names[other(v.turn)])+' tahmin etsin':'diğerleri tahmin etsin'}.</p></div>
      <button class="btn chunk yellow" onclick="tabooStart()">Başla ▶</button>`; return;
   }
   if(v.phase==="play"){
@@ -832,7 +892,7 @@ function renderTaboo(){
   }
   $app.innerHTML=`${head("Süre bitti")}${scoreBar(v.turn)}
    <div class="card chunk center bg-yellow"><div class="big pop">⌛</div><div class="q">${esc(S.names[v.turn])} bu turda ${v.pts} puan topladı!</div></div>
-   <button class="btn chunk blue" onclick="S.view.turn=1-S.view.turn;S.view.phase='ready';renderTaboo()">Sıra ${esc(S.names[other(v.turn)])}'da →</button>
+   <button class="btn chunk blue" onclick="S.view.turn=other(S.view.turn);S.view.phase='ready';renderTaboo()">Sıra ${esc(S.names[other(v.turn)])}'da →</button>
    <button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
 }
 function tabooStart(){
@@ -890,6 +950,110 @@ function renderTT(){
 function ttGuess(k){ S.view.guess=k; S.view.phase="pick"; beep(500,.05); renderTT(); }
 function ttPick(k){ const v=S.view; v.pick=k; const ok=v.guess===k; if(ok){add(v.turn,5);sfx.ok();miniConfetti()} else sfx.no(); v.phase="reveal"; renderTT(); }
 function ttNext(){ const v=S.view; v.i++; v.turn=other(v.turn); v.phase="guess"; v.guess=null; renderTT(); }
+
+/* ---------- CASUS KİM? ---------- */
+function renderSpy(){
+  const v=S.view;
+  if(v.phase==="pass"){
+    const n=S.names[v.i];
+    if(!v.shown){
+      $app.innerHTML=`${head("Casus Kim?")}
+       <div class="card chunk center bg-purple" style="color:#fff"><div style="display:flex;justify-content:center">${FACE.spy}</div>
+       <div class="tag" style="color:#fff">${v.i+1} / ${N()}</div><div class="q" style="margin-top:6px">Telefonu <b>${esc(n)}</b>'a ver</div>
+       <p style="font-weight:700">Kimse bakmasın! 🙈</p></div>
+       <button class="btn chunk yellow" onclick="S.view.shown=true;renderSpy()">Ben ${esc(n)}, kartımı göster</button>`;
+    } else {
+      const isSpy=v.i===v.spy;
+      $app.innerHTML=`${head("Casus Kim?")}
+       <div class="card chunk center ${isSpy?'bg-orange':'bg-green'}" ${isSpy?'style="color:#fff"':''}>
+        <div class="tag">${esc(n)}, senin kartın</div>
+        ${isSpy?`<div class="big pop">🕵️</div><div class="q" style="font-size:34px">CASUS SENSİN!</div><p style="font-weight:700">Yeri bilmiyorsun. Soruları dinle, çaktırma, yeri tahmin etmeye çalış.</p>`
+               :`<div class="big pop">📍</div><div class="q" style="font-size:34px">${esc(v.place)}</div><p style="font-weight:700">Casusa yeri belli etmeden soru sor ve cevap ver.</p>`}
+       </div>
+       <button class="btn chunk white" onclick="spyNext()">Gizle ve sıradakine ver →</button>`;
+    }
+    return;
+  }
+  if(v.phase==="talk"){
+    $app.innerHTML=`${head("Casus Kim?")}
+     <div class="card chunk center bg-purple" style="color:#fff"><div class="tag" style="color:#fff">Sorgu başladı</div>
+     <div class="big" id="spyT" style="font-size:64px;margin:6px 0">${fmt(v.left)}</div>
+     <p style="font-weight:700">İlk soruyu <b>${esc(S.names[v.first])}</b> sorsun. Sırayla, istediğiniz kişiye yerle ilgili soru sorun.</p></div>
+     <div class="rules chunk"><div class="tag">Olası yerler</div><p style="font-weight:700;line-height:1.6">${v.options.map(esc).join(" · ")}</p></div>
+     <button class="btn chunk orange" onclick="spyVote()">Oylamaya geç 🗳️</button>`;
+    return;
+  }
+  if(v.phase==="vote"){
+    $app.innerHTML=`${head("Casus Kim?")}
+     <div class="card chunk center bg-yellow"><div class="q">Kimi casus olarak suçluyorsunuz?</div><p style="font-weight:700">Hep birlikte karar verin, sonra seçin.</p></div>
+     <div class="grid">${S.names.map((n,i)=>`<button class="btn chunk white" style="margin:0" onclick="spyAccuse(${i})">${esc(n)}</button>`).join("")}</div>`;
+    return;
+  }
+  if(v.phase==="guess"){
+    $app.innerHTML=`${head("Casus Kim?")}
+     <div class="card chunk center bg-orange" style="color:#fff"><div class="big pop">🎯</div><div class="q">Yakalandın ${esc(S.names[v.spy])}!</div>
+     <p style="font-weight:700">Son şansın: yer neresiydi? Yüksek sesle söyle.</p></div>
+     <button class="btn chunk white" onclick="S.view.reveal=true;renderSpy()">Doğru yeri göster</button>
+     ${v.reveal?`<div class="card chunk center"><div class="tag">Yer</div><div class="q">${esc(v.place)}</div></div>
+       <div class="row"><button class="btn chunk green" onclick="spyEnd('spyGuess')">Casus bildi</button><button class="btn chunk orange" onclick="spyEnd('caught')">Bilemedi</button></div>`:""}`;
+    return;
+  }
+  /* sonuç */
+  const t={caught:["Casus yakalandı! 🎉","Casus hariç herkes +5"],spyGuess:["Casus yeri bildi! 😎",`${esc(S.names[v.spy])} +10`],escaped:["Casus kaçtı! 🕵️",`${esc(S.names[v.spy])} +10`]}[v.result];
+  $app.innerHTML=`${head("Casus Kim?")}${scoreBar(v.spy)}
+   <div class="card chunk center bg-purple" style="color:#fff"><div class="tag" style="color:#fff">Casus</div><div class="q">${esc(S.names[v.spy])}</div>
+   <div class="tag" style="color:#fff;margin-top:10px">Yer</div><div class="q">${esc(v.place)}</div>
+   <p style="font-size:22px;font-weight:900;margin-top:12px">${t[0]}</p><p style="font-weight:800">${t[1]}</p></div>
+   <button class="btn chunk yellow" onclick="go('spy')">Yeni tur 🔁</button><button class="btn chunk white" onclick="go('home')">Oyunlara dön</button>`;
+}
+function fmt(sec){ sec=Math.max(0,Math.ceil(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+function spyNext(){ const v=S.view; v.shown=false; v.i++; beep(500,.05);
+  if(v.i>=N()){ v.phase="talk"; v.left=60*Math.min(8,Math.max(3,N()+1));
+    v.options=shuffle([v.place,...shuffle(PLACES.filter(p=>p!==v.place)).slice(0,11)]);
+    renderSpy();
+    S.timerId=setInterval(()=>{ v.left-=1; const el=document.getElementById("spyT"); if(el) el.textContent=fmt(v.left);
+      if(v.left<=10&&v.left>0) sfx.tick(); if(v.left<=0){ stopTimer(); sfx.boom(); vib(400); spyVote(); } },1000);
+  } else renderSpy(); }
+function spyVote(){ stopTimer(); S.view.phase="vote"; renderSpy(); }
+function spyAccuse(i){ const v=S.view; if(i===v.spy){ v.phase="guess"; sfx.ok(); } else { spyEnd("escaped"); return; } renderSpy(); }
+function spyEnd(r){ const v=S.view; v.result=r; v.phase="end";
+  if(r==="caught") S.names.forEach((_,i)=>{ if(i!==v.spy) add(i,5); }); else add(v.spy,10);
+  r==="caught"?(sfx.ok(),confetti()):(sfx.no()); renderSpy(); }
+
+/* ---------- KİM DAHA OLASI ---------- */
+function renderLikely(){
+  const v=S.view; if(v.i>=v.qs.length){v.qs=shuffle(LIKELY);v.i=0}
+  const crownBar=`<div class="score many">${S.names.map((n,i)=>`<div class="pl chunk"><div class="n">${esc(n)}</div><div class="s">👑${v.crowns[i]}</div></div>`).join("")}</div>`;
+  if(v.phase==="q"){
+    $app.innerHTML=`${head("Kim Daha Olası?")}${crownBar}
+     <div class="card chunk center bg-yellow"><div style="display:flex;justify-content:center">${FACE.crown}</div><div class="q" style="font-size:28px">${esc(v.qs[v.i])}</div></div>
+     <button class="btn chunk orange" onclick="likelyCount()">3-2-1, herkes göstersin! 👉</button>
+     <button class="btn chunk white" onclick="S.view.i++;renderLikely()">Başka soru</button>`;
+  } else if(v.phase==="count"){
+    $app.innerHTML=`<div class="full bg-yellow"><div class="small">${esc(v.qs[v.i])}</div><div class="word pop" id="lc" style="font-size:min(140px,30vh)">3</div><div class="small">Hazır olun... 👉</div></div>`;
+  } else {
+    $app.innerHTML=`${head("Kim Daha Olası?")}
+     <div class="card chunk center"><div class="tag">${esc(v.qs[v.i])}</div><div class="q" style="margin-top:6px">En çok oyu kim aldı?</div></div>
+     <div class="grid">${S.names.map((n,i)=>`<button class="btn chunk yellow" style="margin:0" onclick="likelyPick(${i})">${esc(n)}</button>`).join("")}</div>
+     <button class="btn chunk white" onclick="likelyPick(-1)">Berabere / geç</button>`;
+  }
+}
+function likelyCount(){ const v=S.view; v.phase="count"; renderLikely(); let n=3; beep(600,.1,"triangle");
+  S.timerId=setInterval(()=>{ n--; const el=document.getElementById("lc");
+    if(n>0){ if(el){el.textContent=n;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")} beep(600,.1,"triangle"); }
+    else { stopTimer(); if(el) el.textContent="👉"; beep(1000,.2,"triangle"); vib(150); setTimeout(()=>{ if(S.view===v){ v.phase="pick"; renderLikely(); } },900); } },800); }
+function likelyPick(i){ const v=S.view; if(i>=0){ v.crowns[i]++; sfx.ok(); miniConfetti(); } v.i++; v.phase="q"; renderLikely(); }
+
+/* ---------- BEN DAHA ÖNCE HİÇ ---------- */
+function renderNever(){
+  const v=S.view; if(v.i>=v.qs.length){v.qs=shuffle(NEVER);v.i=0}
+  $app.innerHTML=`${head("Ben Daha Önce Hiç...")}
+   <div class="card chunk center bg-green" style="min-height:260px;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:flex;justify-content:center">${FACE.hand}</div>
+    <div class="q pop" style="font-size:28px;margin-top:10px">${esc(v.qs[v.i])}</div></div>
+   <p class="mono center" style="font-size:12px">Yapmış olan herkes söylesin ✋</p>
+   <button class="btn chunk yellow" onclick="S.view.i++;beep(620,.06,'triangle');renderNever()">Sonraki →</button>`;
+}
 
 /* ======================= KONFETİ ======================= */
 const cv=document.getElementById("conf"),cx=cv.getContext("2d"); let parts=[],raf=null;
