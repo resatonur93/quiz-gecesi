@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Color;
 import android.content.Context;
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
@@ -64,8 +65,15 @@ public class MainActivity extends Activity {
         });
     }
 
-    // Oyundan titreşim çağırmak için köprü: Android.vibrate(ms)
+    // Oyundan çağrılan köprü: Android.vibrate(ms), Android.setLandscape(true/false)
     private class Bridge {
+        @JavascriptInterface
+        public void setLandscape(boolean on) {
+            runOnUiThread(() -> setRequestedOrientation(on
+                    ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
+        }
+
         @JavascriptInterface
         public void vibrate(int ms) {
             Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);

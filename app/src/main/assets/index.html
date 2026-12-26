@@ -65,7 +65,7 @@
   .nav svg{width:24px;height:24px}
   /* tam ekran oyunlar (alnında, sıcak patates) */
   .full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:8}
-  .full .word{font-size:clamp(40px,13vw,86px);font-weight:900;line-height:1.05;letter-spacing:-1px;word-break:break-word}
+  .full .word{font-size:clamp(40px,min(13vw,24vh),110px);font-weight:900;line-height:1.05;letter-spacing:-1px;word-break:break-word}
   .full .small{font-size:20px;font-weight:800}
   .full .hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-weight:900;font-size:22px}
   .full .tapzones{position:absolute;bottom:20px;left:18px;right:18px;display:flex;gap:12px}
@@ -508,11 +508,11 @@ const FACE = {
 
 const GAMES = [
  {id:"alninda", t:"Alnında", tags:["alnına koy","2 kişi"], bg:"orange", face:"sun", wide:true, rot:"r1",
-  rules:["Telefonu alnına koy, ekran karşıya baksın.","Partnerin ekrandaki kelimeyi kelimenin kendisini söylemeden anlatsın.","Bildin mi? Telefonu <b>aşağı eğ</b>. Pas mı? <b>Yukarı kaldır</b>.","Eğme çalışmazsa alttaki büyük düğmeleri kullanın.","60 saniyede en çok bilen kazanır!"]},
+  rules:["Telefonu <b>yatay</b> tutup alnına koy, ekran karşıya baksın (ekran kendiliğinden yataya döner).","Partnerin ekrandaki kelimeyi kelimenin kendisini söylemeden anlatsın.","Bildin mi? Telefonu <b>aşağı eğ</b>. Pas mı? <b>Yukarı kaldır</b>.","Eğme çalışmazsa alttaki büyük düğmeleri kullanın.","60 saniyede en çok bilen kazanır!"]},
  {id:"taboo", t:"Yasaklı Kelimeler", tags:["elden ele"], bg:"blue", face:"square", rot:"r2",
   rules:["Anlatan telefonu tutar, sadece o görür.","Kelimeyi alttaki yasaklı kelimeleri kullanmadan anlat.","Bilinirse Doğru (+5), yasaklı kelime ağzından kaçarsa Tabu (−5).","60 saniye sonra sıra diğerine geçer."]},
  {id:"potato", t:"Sıcak Patates", tags:["elden ele"], bg:"green", face:"potato", dark:true, rot:"r3",
-  rules:["Ekranda bir kategori çıkar: mesela “Bir meyve”.","Telefonu tutan, o kategoriden bir şey söyler ve PAS'a basıp telefonu diğerine verir.","Aynı şeyi iki kez söylemek yasak!","Patates gizli bir sürede patlar. Patladığında telefon kimdeyse o kaybeder, diğerine +10."]},
+  rules:["Ekranda bir kategori çıkar: mesela “Bir meyve”.","Telefonu tutan, o kategoriden bir şey söyler, <b>ekranın herhangi bir yerine dokunur</b> ve telefonu diğerine verir.","Aynı şeyi iki kez söylemek yasak!","Patates gizli bir sürede patlar. Patladığında telefon kimdeyse o kaybeder, diğerine +10."]},
  {id:"quiz", t:"Bilgi Yarışması", tags:["süreli"], bg:"yellow", face:"diamond", dark:true, rot:"r2",
   rules:["Sırayla 10 soru, her soruya 20 saniye.","Doğru cevap +10, hızlı cevaba bonus puan."]},
  {id:"tt", t:"Bu mu O mu?", tags:["gizli"], bg:"pink", face:"scale", dark:true, rot:"r1",
@@ -537,6 +537,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const other=p=>1-p;
 function stopTimer(){ if(S.timerId){clearInterval(S.timerId);S.timerId=null} if(S.cleanup){S.cleanup();S.cleanup=null} }
 function add(p,n){ S.scores[p]=Math.max(0,S.scores[p]+n); save(); }
+function setLandscape(on){ try{ if(window.Android&&Android.setLandscape) Android.setLandscape(!!on); }catch(e){} }
 function vib(ms){ try{ if(window.Android&&Android.vibrate) Android.vibrate(ms); else if(navigator.vibrate) navigator.vibrate(ms);}catch(e){} }
 
 /* basit ses efektleri */
@@ -649,14 +650,16 @@ function endRound(title){
 function startAlninda(cat){
   const words = cat==="Karışık" ? shuffle(Object.values(ALNINDA).flat()) : shuffle(ALNINDA[cat]);
   S.view={cat,words,i:0,turn:S.view&&S.view.alnTurn!=null?S.view.alnTurn:0,phase:"count",left:60,got:[],pass:[],armed:false};
-  S.screen="alninda"; setNav(null); renderAlninda(); alnCountdown();
+  S.screen="alninda"; setNav(null); setLandscape(true);
+  S.cleanup=()=>setLandscape(false);
+  renderAlninda(); alnCountdown();
 }
 function renderAlninda(){
   const v=S.view;
   if(v.phase==="count"){
     $app.innerHTML=`<div class="full bg-orange" style="color:#fff">
-      <div class="small">${esc(S.names[v.turn])}, telefonu alnına koy!</div>
-      <div class="word pop" id="cd" style="font-size:120px">3</div>
+      <div class="small">${esc(S.names[v.turn])}, telefonu yatay tutup alnına koy!</div>
+      <div class="word pop" id="cd" style="font-size:min(120px,30vh)">3</div>
       <div class="small">Ekran karşıya baksın 👀</div></div>`; return;
   }
   if(v.phase==="play"){
@@ -681,21 +684,27 @@ function alnCountdown(){
   let n=3; beep(600,.12,"triangle");
   S.timerId=setInterval(()=>{ n--; const el=document.getElementById("cd");
     if(n>0){ if(el){el.textContent=n;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")} beep(600,.12,"triangle"); }
-    else { stopTimer(); beep(1000,.2,"triangle"); vib(150); alnPlay(); } },1000);
+    else { clearInterval(S.timerId); S.timerId=null; beep(1000,.2,"triangle"); vib(150); alnPlay(); } },1000);
 }
 function alnPlay(){
   const v=S.view; v.phase="play"; v.left=60; v.armed=true; renderAlninda();
   S.timerId=setInterval(()=>{ v.left-=0.25; const t=document.getElementById("aT"); if(t) t.textContent=Math.max(0,Math.ceil(v.left));
     if(v.left<=10 && Math.abs(v.left-Math.round(v.left))<0.01) sfx.tick();
     if(v.left<=0){ alnFinish(); } },250);
-  const onTilt=e=>{
-    if(e.beta==null) return; const b=e.beta;
-    if(!v.armed){ if(b>60&&b<120) v.armed=true; return; }
-    if(b>140||b<-150) { alnAct(true); v.armed=false; }      // ekran yere döndü → doğru
-    else if(b<35&&b>-30) { alnAct(false); v.armed=false; }   // ekran tavana döndü → pas
+  // Ekranın baktığı yön yerçekiminin z bileşeninden anlaşılır:
+  // alında dik dururken z≈0, ekran yere dönünce z<0 (doğru), tavana dönünce z>0 (pas)
+  let gotMotion=false;
+  const judge=z=>{
+    if(!v.armed){ if(Math.abs(z)<4) v.armed=true; return; }
+    if(z<-6.5){ v.armed=false; alnAct(true); }
+    else if(z>6.5){ v.armed=false; alnAct(false); }
   };
+  const onMotion=e=>{ const g=e.accelerationIncludingGravity; if(!g||g.z==null) return; gotMotion=true; judge(g.z); };
+  const onTilt=e=>{ if(gotMotion||e.beta==null) return;           // sensör yoksa yedek
+    const b=e.beta, z=9.8*Math.cos(b*Math.PI/180); judge(z); };
+  window.addEventListener("devicemotion",onMotion);
   window.addEventListener("deviceorientation",onTilt);
-  const prev=S.cleanup; S.cleanup=()=>{ window.removeEventListener("deviceorientation",onTilt); if(prev) prev(); };
+  const prev=S.cleanup; S.cleanup=()=>{ window.removeEventListener("devicemotion",onMotion); window.removeEventListener("deviceorientation",onTilt); if(prev) prev(); };
 }
 function alnAct(ok){
   const v=S.view; if(v.phase!=="play") return;
@@ -707,7 +716,7 @@ function alnAct(ok){
   setTimeout(()=>{ if(S.view===v&&v.phase==="play") renderAlninda(); },450);
 }
 function alnFinish(){
-  const v=S.view; stopTimer(); v.phase="done"; add(v.turn,v.got.length*5); sfx.boom(); vib(400); renderAlninda(); miniConfetti();
+  const v=S.view; stopTimer(); setLandscape(false); v.phase="done"; add(v.turn,v.got.length*5); sfx.boom(); vib(400); renderAlninda(); miniConfetti();
 }
 
 /* ---------- SICAK PATATES ---------- */
@@ -717,17 +726,17 @@ function renderPotato(){
     $app.innerHTML=`${head("Sıcak Patates")}${scoreBar(v.holder)}
      <div class="card chunk center bg-green"><div style="display:flex;justify-content:center">${FACE.potato}</div>
      <div class="q">Patates önce ${esc(S.names[v.holder])}'da!</div>
-     <p class="muted" style="color:#1E1A17">Kategoriden bir şey söyle, PAS'a bas, telefonu uzat. Patlamadan kurtul!</p></div>
+     <p class="muted" style="color:#1E1A17">Kategoriden bir şey söyle, ekrana dokun, telefonu uzat. Patlamadan kurtul!</p></div>
      <button class="btn chunk orange" onclick="potatoStart()">Patatesi ısıt 🔥</button>`; return;
   }
   if(v.phase==="play"){
     if(v.ci>=v.cats.length){v.cats=shuffle(POTATO);v.ci=0}
-    $app.innerHTML=`<div class="full bg-green" id="pot">
+    $app.innerHTML=`<div class="full bg-green" id="pot" onclick="potatoPass()">
       <div class="tag">Kategori</div>
       <div class="word" style="font-size:clamp(34px,10vw,62px);margin:8px 0 18px">${esc(v.cats[v.ci])}</div>
       <div id="potFace" class="shake" style="transform-origin:center">${FACE.potato.replace('width="68" height="64"','width="150" height="140"')}</div>
       <div class="small" style="margin-top:16px">Patates <b>${esc(S.names[v.holder])}</b>'da!</div>
-      <div class="tapzones"><button class="btn chunk orange" style="font-size:26px;padding:22px" onclick="potatoPass()">SÖYLEDİM, PAS! 🥔</button></div>
+      <div class="tapzones"><div class="pill" style="font-size:18px;padding:12px 18px;margin:0 auto">👆 Söyle ve ekrana dokun, pas!</div></div>
     </div>`; return;
   }
   const loser=v.holder, winner=other(loser);
@@ -748,8 +757,11 @@ function potatoStart(){
     if(v.t>=v.total){ stopTimer(); v.phase="boom"; add(other(v.holder),10); sfx.boom(); vib(600); renderPotato(); }
   },50);
 }
-function potatoPass(){ const v=S.view; if(v.phase!=="play")return; v.holder=other(v.holder); vib(40); beep(520,.06,"triangle");
-  const el=document.querySelector("#pot .small"); if(el) el.innerHTML=`Patates <b>${esc(S.names[v.holder])}</b>'da!`; }
+function potatoPass(){ const v=S.view; if(v.phase!=="play")return;
+  const now=Date.now(); if(v.lastPass&&now-v.lastPass<500) return; v.lastPass=now;   // çift dokunmayı sayma
+  v.holder=other(v.holder); vib(40); beep(520,.06,"triangle");
+  const el=document.querySelector("#pot .small"); if(el) el.innerHTML=`Patates <b>${esc(S.names[v.holder])}</b>'da!`;
+  const pot=document.getElementById("pot"); if(pot){ pot.style.background="#5ccf78"; setTimeout(()=>{pot.style.background=""},120); } }
 
 /* ---------- BİLGİ YARIŞMASI ---------- */
 function renderQuiz(){
