@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Kalp -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,76 L36,58 C30,52 30,43 36,38 C41,34 48,35 54,42 C60,35 67,34 72,38 C78,43 78,52 72,58 Z"/>
+    <!-- Soru işareti -->
+    <path android:fillColor="#FF5C9E"
+        android:pathData="M50,47 C50,43 52,41 55,41 C58,41 60,43 60,45.5 C60,48 58,49 56.5,50 C55.5,50.7 55,51.5 55,53 L55,54.5 L52,54.5 L52,52.8 C52,50.5 53,49.3 54.5,48.3 C56,47.3 57,46.8 57,45.5 C57,44.4 56.2,43.8 55,43.8 C53.8,43.8 53,44.6 53,47 Z M52,57 L55,57 L55,60 L52,60 Z"/>
+</vector>

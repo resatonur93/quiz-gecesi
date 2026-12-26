@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Quiz Gecesi</title>
+<style>
+  :root{
+    --bg1:#2a1036; --bg2:#4a1650; --card:#ffffff; --ink:#2b1630; --muted:#7a6680;
+    --pink:#ff5c9e; --pink2:#ff8fbf; --violet:#8b5cf6; --mint:#22c7a0; --red:#ff5a5a; --gold:#ffc53d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+    background:radial-gradient(circle at 20% 0%,#6b1f6e 0,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100%;overflow-x:hidden;user-select:none}
+  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+  h1{font-size:34px;margin:8px 0 2px;letter-spacing:.5px}
+  h2{font-size:22px;margin:4px 0 12px}
+  .sub{color:#f3d6ea;opacity:.85;margin:0 0 18px}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 6px 18px rgba(0,0,0,.25);margin:8px 0}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:rgba(255,255,255,.12);box-shadow:none}
+  .btn.ok{background:var(--mint)} .btn.no{background:var(--red)} .btn.gold{background:var(--gold);color:#3a2600}
+  .row{display:flex;gap:10px} .row>*{flex:1}
+  input{width:100%;padding:14px;border-radius:14px;border:0;font-size:18px;margin:6px 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mode{background:rgba(255,255,255,.1);border-radius:18px;padding:16px 12px;text-align:center;border:1px solid rgba(255,255,255,.15)}
+  .mode:active{background:rgba(255,255,255,.2)}
+  .mode .e{font-size:36px} .mode b{display:block;margin-top:6px;font-size:16px} .mode small{color:#f0cfe4;opacity:.8}
+  .card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 18px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .card .q{font-size:22px;font-weight:700;line-height:1.3}
+  .opt{display:block;width:100%;text-align:left;border:2px solid #eedcea;background:#fff7fb;color:var(--ink);
+    border-radius:14px;padding:14px;font-size:17px;margin:8px 0;font-weight:600}
+  .opt.right{background:#d7f8ee;border-color:var(--mint)} .opt.wrong{background:#ffe1e1;border-color:var(--red)}
+  .score{display:flex;gap:10px;margin:6px 0 10px}
+  .pl{flex:1;background:rgba(255,255,255,.1);border-radius:14px;padding:10px;text-align:center;border:2px solid transparent}
+  .pl.turn{border-color:var(--gold);background:rgba(255,197,61,.15)}
+  .pl .n{font-size:14px;opacity:.9} .pl .s{font-size:26px;font-weight:800}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .back{background:none;border:0;color:#fff;font-size:16px;padding:6px 0;opacity:.85}
+  .pill{display:inline-block;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:99px;font-size:14px}
+  .timer{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:8px 0}
+  .timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));width:100%;transition:width .25s linear}
+  .big{font-size:64px;text-align:center;margin:8px 0}
+  .muted{color:var(--muted)}
+  .taboo{list-style:none;padding:0;margin:12px 0 0}
+  .taboo li{background:#ffe8f2;color:#b3245f;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700;text-align:center}
+  .center{text-align:center}
+  .hint{font-size:14px;color:#f3d6ea;opacity:.8;text-align:center}
+  .hidden{display:none}
+  canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+  .tag{font-size:13px;font-weight:700;color:var(--pink);text-transform:uppercase;letter-spacing:1px}
+</style>
+</head>
+<body>
+<canvas id="conf"></canvas>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ======================= İÇERİK ======================= */
+const QUIZ = [
+ ["Türkiye'nin başkenti neresidir?",["İstanbul","Ankara","İzmir","Bursa"],1],
+ ["Güneş sistemindeki en büyük gezegen hangisidir?",["Satürn","Dünya","Jüpiter","Neptün"],2],
+ ["Mona Lisa tablosunu kim yapmıştır?",["Michelangelo","Van Gogh","Picasso","Leonardo da Vinci"],3],
+ ["İstanbul hangi yıl fethedilmiştir?",["1453","1071","1299","1923"],0],
+ ["Suyun kimyasal formülü nedir?",["CO2","H2O","O2","NaCl"],1],
+ ["Dünyanın en büyük okyanusu hangisidir?",["Atlas","Hint","Pasifik","Arktik"],2],
+ ["Bir yılda yaklaşık kaç hafta vardır?",["48","50","52","54"],2],
+ ["Orkalar aslında hangi hayvan ailesindendir?",["Köpekbalıkları","Yunuslar","Foklar","Balinalar (dişsiz)"],1],
+ ["Kırmızı ile mavi boya karışınca hangi renk olur?",["Yeşil","Turuncu","Mor","Kahverengi"],2],
+ ["'Suç ve Ceza' romanının yazarı kimdir?",["Tolstoy","Dostoyevski","Çehov","Gogol"],1],
+ ["Yetişkin bir insanda kaç kemik vardır?",["186","206","226","256"],1],
+ ["Japonya'nın para birimi nedir?",["Yuan","Won","Yen","Ringgit"],2],
+ ["Güneş'e en yakın gezegen hangisidir?",["Venüs","Merkür","Mars","Dünya"],1],
+ ["Bir futbol takımında sahada kaç oyuncu bulunur?",["9","10","11","12"],2],
+ ["Eyfel Kulesi hangi şehirdedir?",["Roma","Londra","Paris","Madrid"],2],
+ ["Bir saat kaç saniyedir?",["360","1200","3600","6000"],2],
+ ["Gökkuşağında kaç renk vardır?",["5","6","7","8"],2],
+ ["Türk bayrağındaki yıldız kaç köşelidir?",["4","5","6","8"],1],
+ ["Penguenler en çok hangi kıtada yaşar?",["Afrika","Antarktika","Avrupa","Asya"],1],
+ ["Avokado aslında nedir?",["Sebze","Meyve","Baklagil","Tahıl"],1],
+ ["Dünyanın en hızlı kara hayvanı hangisidir?",["Aslan","At","Çita","Ceylan"],2],
+ ["'Romeo ve Juliet' kimin eseridir?",["Shakespeare","Victor Hugo","Goethe","Dante"],0],
+ ["Hangi gezegene 'Kızıl Gezegen' denir?",["Jüpiter","Mars","Venüs","Merkür"],1],
+ ["İnsan vücudunun en büyük organı hangisidir?",["Karaciğer","Akciğer","Deri","Beyin"],2],
+ ["Bir ahtapotun kaç kalbi vardır?",["1","2","3","4"],2],
+ ["Satranç tahtasında kaç kare vardır?",["49","64","81","100"],1],
+ ["Türkiye'nin en yüksek dağı hangisidir?",["Erciyes","Uludağ","Ağrı Dağı","Kaçkar"],2],
+ ["Dünyanın en uzun boylu hayvanı hangisidir?",["Fil","Zürafa","Deve","Devekuşu"],1],
+ ["Picasso hangi ülkelidir?",["İtalya","Fransa","İspanya","Portekiz"],2],
+ ["Elmas hangi elementten oluşur?",["Silisyum","Karbon","Demir","Kalsiyum"],1],
+ ["Ay'a ayak basan ilk insan kimdir?",["Yuri Gagarin","Buzz Aldrin","Neil Armstrong","Michael Collins"],2],
+ ["Kaç burç vardır?",["10","11","12","13"],2],
+ ["Pizzanın anavatanı neresidir?",["Yunanistan","İtalya","Fransa","İspanya"],1],
+ ["Hangisi bir memelidir?",["Köpekbalığı","Yunus","Ahtapot","Denizatı"],1],
+ ["Artık yılda kaç gün vardır?",["364","365","366","367"],2],
+ ["'Yıldızlararası' (Interstellar) filminin yönetmeni kimdir?",["Steven Spielberg","Christopher Nolan","James Cameron","Ridley Scott"],1],
+ ["Samsun hangi denizin kıyısındadır?",["Akdeniz","Ege","Marmara","Karadeniz"],3],
+ ["İnsan kalbinin kaç odacığı vardır?",["2","3","4","5"],2],
+ ["Türkiye'de en çok çay hangi ilde yetişir?",["Trabzon","Rize","Artvin","Giresun"],1],
+ ["Bayrağında akçaağaç yaprağı olan ülke hangisidir?",["Kanada","İsviçre","Norveç","Avusturya"],0],
+ ["Bitkiler fotosentezde havadan hangi gazı alır?",["Oksijen","Azot","Karbondioksit","Helyum"],2],
+ ["'Harry Potter' kitaplarının yazarı kimdir?",["J.R.R. Tolkien","J.K. Rowling","Roald Dahl","C.S. Lewis"],1],
+ ["Kuzey ışıklarının diğer adı nedir?",["Aurora","Nebula","Galaksi","Meteor"],0],
+ ["Bir düzine kaç tanedir?",["10","12","15","20"],1],
+ ["Belirgin halkalarıyla ünlü gezegen hangisidir?",["Mars","Satürn","Merkür","Venüs"],1],
+ ["Dünya kendi etrafındaki bir turunu yaklaşık kaç saatte tamamlar?",["12","24","36","48"],1],
+ ["Hangisi bir baharat değildir?",["Kimyon","Zerdeçal","Kinoa","Tarçın"],2],
+ ["Norveç'in başkenti neresidir?",["Stockholm","Helsinki","Kopenhag","Oslo"],3]
+];
+
+const KNOW = [
+ "Benim en sevdiğim yemek ne?","En sevdiğim renk ne?","Çocukken hayalimdeki meslek neydi?",
+ "En sevdiğim film ya da dizi hangisi?","En çok korktuğum şey ne?","Tatilde deniz mi dağ mı derim?",
+ "Sabah insanı mıyım, gece kuşu mu?","En sevdiğim tatlı ne?","Beni en çok ne güldürür?",
+ "Bir süper gücüm olsa ne olurdu?","En sevdiğim şarkıcı ya da grup kim?","Hangi hayvan olmak isterdim?",
+ "Canım sıkkınken ilk ne yaparım?","Ömrüm boyunca tek bir yemek yesem ne seçerdim?","Hayalimdeki tatil yeri neresi?",
+ "En sevdiğim mevsim hangisi?","En çok sevdiğim koku ne?","Sinirlenince ne yaparım?","En sevdiğim içecek ne?",
+ "Bir milyon kazansam ilk ne alırdım?","Bir gün geçirmek istediğim ünlü kim?","Beni en çok ne mutlu eder?",
+ "Çocukken en sevdiğim çizgi film hangisiydi?","En çok kullandığım emoji hangisi?","Hangi konuda çok inatçıyım?",
+ "Telefonumda en çok kullandığım uygulama ne?","Uyumadan önce yaptığım son şey ne?","En sevdiğim çiçek ne?",
+ "Asla yemem dediğim yiyecek ne?","Hangi şarkıyı duyunca hemen dans ederim?"
+];
+
+const EMOJI = [
+ ["🦁👑","Aslan Kral","Film"],["🚢🧊💔","Titanik","Film"],["🧙‍♂️💍🌋","Yüzüklerin Efendisi","Film"],
+ ["🕷️🧑","Örümcek Adam","Film"],["❄️👸⛄","Karlar Ülkesi","Film"],["🦖🏝️","Jurassic Park","Film"],
+ ["🐠🔍","Kayıp Balık Nemo","Film"],["👻🚫","Hayalet Avcıları","Film"],["🍫🏭","Charlie'nin Çikolata Fabrikası","Film"],
+ ["🧸🤠🚀","Oyuncak Hikayesi","Film"],["🦇🧑","Batman","Film"],["🏠🎈👴","Yukarı Bak (Up)","Film"],
+ ["🐀👨‍🍳","Ratatuy","Film"],["🧑‍🚀🌽🕳️","Yıldızlararası","Film"],["🃏😈","Joker","Film"],
+ ["💍💍💍💍⚰️","Dört Nikah Bir Cenaze","Film"],["🌳👶↪️","Ağaç yaşken eğilir","Atasözü"],
+ ["💧💧🌊","Damlaya damlaya göl olur","Atasözü"],["👫🌑✅","Dost kara günde belli olur","Atasözü"],
+ ["⏳🧘‍♂️🎯","Sabreden derviş muradına ermiş","Atasözü"],["🦶🛏️📏","Ayağını yorganına göre uzat","Atasözü"],
+ ["🌹❤️🌵","Gülü seven dikenine katlanır","Atasözü"],["🗣️🥈🤐🥇","Söz gümüşse sükut altındır","Atasözü"],
+ ["🍇👀🍇","Üzüm üzüme baka baka kararır","Atasözü"],["🐟🍽️🌊","Balık baştan kokar","Atasözü"]
+];
+
+const TABOO = [
+ ["Düğün",["gelin","damat","salon","evlilik"]],["Pizza",["İtalya","peynir","hamur","dilim"]],
+ ["Kedi",["miyav","hayvan","tüy","köpek"]],["Deniz",["su","mavi","plaj","dalga"]],
+ ["Telefon",["aramak","mesaj","ekran","akıllı"]],["Çikolata",["tatlı","kakao","sütlü","bitter"]],
+ ["Uçak",["uçmak","pilot","havalimanı","bilet"]],["Doğum günü",["pasta","mum","yaş","hediye"]],
+ ["Kar",["kış","beyaz","soğuk","kardan adam"]],["Kahve",["Türk","fincan","kafein","sabah"]],
+ ["Balayı",["evlilik","tatil","düğün","çift"]],["Gitar",["tel","müzik","çalmak","enstrüman"]],
+ ["Sinema",["film","bilet","perde","mısır"]],["Futbol",["top","gol","maç","takım"]],
+ ["Yüzük",["parmak","nişan","altın","takı"]],["Ay",["gece","dolunay","gökyüzü","uzay"]],
+ ["Bisiklet",["pedal","tekerlek","sürmek","kask"]],["Yastık",["uyku","yatak","kafa","kılıf"]],
+ ["Dondurma",["soğuk","külah","yaz","tatlı"]],["Kitap",["okumak","sayfa","yazar","kütüphane"]],
+ ["Balık",["deniz","yüzgeç","tutmak","olta"]],["Gökkuşağı",["renk","yağmur","yedi","güneş"]],
+ ["Diş fırçası",["macun","ağız","sabah","temizlik"]],["Şemsiye",["yağmur","açmak","ıslak","sap"]],
+ ["Fotoğraf",["çekmek","kamera","poz","anı"]],["Orka",["balina","katil","deniz","siyah-beyaz"]],
+ ["Buzdolabı",["soğuk","mutfak","yiyecek","kapak"]],["Saat",["zaman","akrep","yelkovan","kol"]],
+ ["Ayna",["yansıma","bakmak","cam","görüntü"]],["Uyku",["yatak","gece","rüya","yorgun"]],
+ ["Tatil",["izin","otel","deniz","gezmek"]],["Mum",["ateş","ışık","yanmak","pasta"]]
+];
+
+const TRUTH = [
+ "Bana âşık olduğunu ilk ne zaman fark ettin?","Benimle ilgili en sevdiğin üç şey ne?",
+ "Benim en garip huyum sence ne?","Birlikteyken yaşadığın en utanç verici an hangisi?",
+ "Sence senin için yaptığım en romantik şey neydi?","Beni ilk gördüğünde aklından ne geçti?",
+ "Bana söylemeye çekindiğin küçük bir şey var mı?","Birlikte yapmak istediğin ama henüz yapmadığımız bir şey?",
+ "En sevdiğin anımız hangisi?","Benim hangi fotoğrafımı en çok seviyorsun?",
+ "Beni üç kelimeyle anlatır mısın?","Benimle ilgili en çok neyi özlüyorsun (ayrıyken)?",
+ "Hiç benim için kıskandığın biri oldu mu?","Bizi bir filme benzetsen hangisi olurdu?"
+];
+const DARE = [
+ "Partnerine 30 saniye boyunca durmadan iltifat et.","Partnerinin taklidini yap.",
+ "Bir dakika boyunca sadece fısıldayarak konuş.","Partnerin için 4 dizelik bir aşk şiiri uydur.",
+ "Telefonundaki son fotoğrafı göster.","Partnerine 10 saniye sıkıca sarıl.",
+ "30 saniye en komik dansını yap.","Bir sonraki tura kadar partnerine 'majesteleri' diye hitap et.",
+ "Partnerine 1 dakika omuz masajı yap.","Bir hayvan taklidi yap, partnerin tahmin etsin.",
+ "En sevdiğiniz şarkıyı ilk birkaç dizesinden söyle.","Partnerinin en sevdiği yemeği bu hafta yapacağına söz ver.",
+ "Partnerine yarın için tatlı bir sürpriz not yaz.","Gözlerinin içine bakarak 'seni seviyorum'u 3 farklı tonda söyle."
+];
+
+const THISTHAT = [
+ ["Kahve","Çay"],["Deniz","Dağ"],["Kedi","Köpek"],["Sabah","Gece"],["Tatlı","Tuzlu"],
+ ["Film","Dizi"],["Yaz","Kış"],["Pizza","Makarna"],["Kitap","Film"],["Şehir","Köy"],
+ ["Plaj tatili","Kayak tatili"],["Sinema","Evde film"],["Mesaj","Telefon araması"],["Çikolata","Dondurma"],
+ ["Uçak yolculuğu","Araba yolculuğu"],["Kalabalık parti","Baş başa akşam"],["Pembe","Mavi"],
+ ["Orka","Penguen"],["Komedi","Korku"],["Kumsalda gün batımı","Karlı dağ evi"]
+];
+
+/* ======================= DURUM ======================= */
+const S = {
+  names:["Oyuncu 1","Oyuncu 2"], scores:[0,0], screen:"home", turn:0, view:null, timerId:null
+};
+function save(){ try{localStorage.setItem("qg",JSON.stringify({names:S.names,scores:S.scores}))}catch(e){} }
+function load(){ try{const d=JSON.parse(localStorage.getItem("qg")||"null"); if(d){S.names=d.names;S.scores=d.scores}}catch(e){} }
+load();
+
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+function stopTimer(){ if(S.timerId){clearInterval(S.timerId);S.timerId=null} }
+function add(p,n){ S.scores[p]=Math.max(0,S.scores[p]+n); save(); }
+function other(p){ return 1-p; }
+
+function scoreBar(turnIdx){
+  return `<div class="score">${[0,1].map(i=>`<div class="pl ${turnIdx===i?'turn':''}"><div class="n">${esc(S.names[i])}</div><div class="s">${S.scores[i]}</div></div>`).join("")}</div>`;
+}
+function topBar(title){
+  return `<div class="top"><button class="back" onclick="go('menu')">‹ Menü</button><span class="pill">${title}</span></div>`;
+}
+
+/* Android geri tuşu */
+window.handleBack = function(){
+  stopTimer();
+  if(S.screen==="home") return false;
+  if(S.screen==="menu"){ go("home"); return true; }
+  go("menu"); return true;
+};
+
+function go(screen,arg){ stopTimer(); S.screen=screen; (SCREENS[screen])(arg); window.scrollTo(0,0); }
+
+/* ======================= EKRANLAR ======================= */
+const SCREENS = {
+home(){
+  $app.innerHTML = `
+   <div style="margin-top:6vh" class="center"><div class="big">💘🎲</div><h1>Quiz Gecesi</h1>
+   <p class="sub">İki kişilik eğlenceli bilgi ve oyun gecesi</p></div>
+   <label>1. oyuncu</label><input id="n1" maxlength="14" value="${esc(S.names[0])}">
+   <label>2. oyuncu</label><input id="n2" maxlength="14" value="${esc(S.names[1])}">
+   <button class="btn" onclick="startGame()">Başlayalım ✨</button>
+   <button class="btn ghost" onclick="resetScores()">Puanları sıfırla</button>
+   <p class="hint" style="margin-top:auto">Puanlar telefonda saklanır, oyunu kapatsanız da kalır.</p>`;
+},
+menu(){
+  $app.innerHTML = `
+   <h2>Ne oynayalım?</h2>${scoreBar(-1)}
+   <div class="grid">
+    <div class="mode" onclick="go('quiz')"><div class="e">🧠</div><b>Bilgi Yarışması</b><small>10 soru, süreli</small></div>
+    <div class="mode" onclick="go('know')"><div class="e">💞</div><b>Beni Ne Kadar Tanıyorsun?</b><small>Tahmin et</small></div>
+    <div class="mode" onclick="go('emoji')"><div class="e">🎬</div><b>Emoji Tahmin</b><small>Film & atasözü</small></div>
+    <div class="mode" onclick="go('taboo')"><div class="e">🗣️</div><b>Anlat Bakalım</b><small>Tabu, 60 sn</small></div>
+    <div class="mode" onclick="go('td')"><div class="e">🔥</div><b>Doğruluk mu Cesaret mi</b><small>Tatlı & romantik</small></div>
+    <div class="mode" onclick="go('tt')"><div class="e">⚖️</div><b>Bu mu O mu?</b><small>Partnerini tahmin et</small></div>
+   </div>
+   <button class="btn gold" style="margin-top:16px" onclick="go('final')">🏆 Geceyi bitir</button>
+   <button class="btn ghost" onclick="go('home')">İsimleri değiştir</button>`;
+},
+
+/* ---------- 1. Bilgi Yarışması ---------- */
+quiz(){
+  S.view = {qs: shuffle(QUIZ).slice(0,10), i:0, turn:0, locked:false};
+  renderQuiz();
+},
+
+/* ---------- 2. Beni ne kadar tanıyorsun ---------- */
+know(){
+  S.view = {qs: shuffle(KNOW), i:0, turn:0};
+  renderKnow();
+},
+
+/* ---------- 3. Emoji ---------- */
+emoji(){
+  S.view = {qs: shuffle(EMOJI), i:0, shown:false};
+  renderEmoji();
+},
+
+/* ---------- 4. Anlat bakalım ---------- */
+taboo(){
+  S.view = {deck: shuffle(TABOO), i:0, turn:0, phase:"ready", pts:0};
+  renderTaboo();
+},
+
+/* ---------- 5. Doğruluk / Cesaret ---------- */
+td(){
+  S.view = {turn: Math.floor(Math.random()*2), truth: shuffle(TRUTH), dare: shuffle(DARE), ti:0, di:0, card:null};
+  renderTD();
+},
+
+/* ---------- 6. Bu mu O mu ---------- */
+tt(){
+  S.view = {qs: shuffle(THISTHAT), i:0, turn:0, phase:"guess", guess:null};
+  renderTT();
+},
+
+final(){
+  const [a,b]=S.scores; let msg, emoji;
+  if(a===b){ msg="Berabere! Demek ki tam bir takımsınız 💞"; emoji="🤝"; }
+  else { const w=a>b?0:1; msg=`Gecenin şampiyonu: <b>${esc(S.names[w])}</b>!`; emoji="🏆"; }
+  $app.innerHTML = `
+   <div class="center" style="margin-top:8vh"><div class="big">${emoji}</div><h1>Gece bitti!</h1>
+   <p class="sub" style="font-size:20px">${msg}</p></div>
+   ${scoreBar(-1)}
+   <div class="card center"><div class="tag">Kaybedenin cezası</div>
+   <div class="q" style="margin-top:8px">${esc(shuffle(["Yarın kahvaltıyı hazırlar ☕","Kazanana 5 dakika masaj yapar 💆","Bulaşıkları üstlenir 🍽️","Bir sonraki film seçimini kazanana bırakır 🎬","Kazanana tatlı bir sürpriz yapar 🍫"])[0])}</div></div>
+   <button class="btn" onclick="resetScores(true)">Yeni gece başlat</button>
+   <button class="btn ghost" onclick="go('menu')">Menüye dön</button>`;
+  confetti();
+}
+};
+
+/* ======================= MOD MANTIKLARI ======================= */
+function startGame(){
+  S.names=[document.getElementById("n1").value.trim()||"Oyuncu 1", document.getElementById("n2").value.trim()||"Oyuncu 2"];
+  save(); go("menu");
+}
+function resetScores(toMenu){ S.scores=[0,0]; save(); toMenu?go("menu"):go("home"); }
+
+/* Bilgi yarışması */
+function renderQuiz(){
+  const v=S.view;
+  if(v.i>=v.qs.length){ return endRound("Bilgi Yarışması bitti!"); }
+  const [q,opts]=v.qs[v.i]; v.locked=false; v.left=20;
+  $app.innerHTML = `${topBar("🧠 "+(v.i+1)+"/"+v.qs.length)}${scoreBar(v.turn)}
+   <p class="hint">Sıra <b>${esc(S.names[v.turn])}</b>'da · Hızlı cevap = bonus puan</p>
+   <div class="timer"><i id="tb"></i></div>
+   <div class="card"><div class="q">${esc(q)}</div>
+   ${opts.map((o,k)=>`<button class="opt" id="o${k}" onclick="answerQuiz(${k})">${esc(o)}</button>`).join("")}</div>
+   <div id="after"></div>`;
+  S.timerId=setInterval(()=>{ v.left-=0.25; const tb=document.getElementById("tb"); if(tb) tb.style.width=(v.left/20*100)+"%";
+    if(v.left<=0){ answerQuiz(-1); } },250);
+}
+function answerQuiz(k){
+  const v=S.view; if(v.locked) return; v.locked=true; stopTimer();
+  const correct=v.qs[v.i][2];
+  document.getElementById("o"+correct).classList.add("right");
+  let txt;
+  if(k===correct){ const pts=10+Math.round(Math.max(0,v.left)/4); add(v.turn,pts); txt=`✅ Doğru! +${pts} puan`; }
+  else { if(k>=0) document.getElementById("o"+k).classList.add("wrong"); txt = k<0?"⏰ Süre doldu!":"❌ Yanlış!"; }
+  document.getElementById("after").innerHTML = `<p class="center" style="font-size:20px;font-weight:700">${txt}</p>
+    <button class="btn" onclick="nextQuiz()">Sıradaki soru →</button>`;
+  document.querySelectorAll(".pl .s").forEach((el,i)=>el.textContent=S.scores[i]);
+}
+function nextQuiz(){ const v=S.view; v.i++; v.turn=other(v.turn); renderQuiz(); }
+
+/* Beni ne kadar tanıyorsun */
+function renderKnow(){
+  const v=S.view;
+  if(v.i>=v.qs.length){ v.qs=shuffle(KNOW); v.i=0; }
+  const guesser=v.turn, owner=other(v.turn);
+  $app.innerHTML = `${topBar("💞 Tanıyor musun?")}${scoreBar(guesser)}
+   <div class="card"><div class="tag">${esc(S.names[owner])} soruyor</div>
+   <div class="q" style="margin-top:8px">${esc(v.qs[v.i])}</div>
+   <p class="muted" style="margin-top:14px">${esc(S.names[guesser])}, ${esc(S.names[owner])}'ın cevabını tahmin et. ${esc(S.names[owner])} doğru mu karar versin!</p></div>
+   <div class="row"><button class="btn ok" onclick="knowRes(true)">Bildi ✅ +10</button>
+   <button class="btn no" onclick="knowRes(false)">Bilemedi ❌</button></div>
+   <button class="btn ghost" onclick="S.view.i++;renderKnow()">Bu soruyu geç</button>`;
+}
+function knowRes(ok){ const v=S.view; if(ok){ add(v.turn,10); miniConfetti(); } v.i++; v.turn=other(v.turn); renderKnow(); }
+
+/* Emoji tahmin */
+function renderEmoji(){
+  const v=S.view;
+  if(v.i>=v.qs.length){ return endRound("Emojiler bitti!"); }
+  const [e,ans,cat]=v.qs[v.i];
+  $app.innerHTML = `${topBar("🎬 "+(v.i+1)+"/"+v.qs.length)}${scoreBar(-1)}
+   <p class="hint">İlk bilen kazanır! Cevabı yüksek sesle söyleyin.</p>
+   <div class="card center"><div class="tag">${esc(cat)}</div>
+   <div class="big" style="font-size:58px">${e}</div>
+   <div id="ans" class="${v.shown?'':'hidden'}"><div class="q">${esc(ans)}</div></div></div>
+   ${v.shown?`
+     <p class="hint">Kim bildi?</p>
+     <div class="row"><button class="btn ok" onclick="emojiRes(0)">${esc(S.names[0])}</button>
+     <button class="btn ok" onclick="emojiRes(1)">${esc(S.names[1])}</button></div>
+     <button class="btn ghost" onclick="emojiRes(-1)">Kimse bilemedi</button>`
+   :`<button class="btn" onclick="S.view.shown=true;renderEmoji()">Cevabı göster 👀</button>`}`;
+}
+function emojiRes(p){ const v=S.view; if(p>=0){ add(p,10); miniConfetti(); } v.i++; v.shown=false; renderEmoji(); }
+
+/* Anlat bakalım */
+function renderTaboo(){
+  const v=S.view;
+  if(v.phase==="ready"){
+    $app.innerHTML = `${topBar("🗣️ Anlat Bakalım")}${scoreBar(v.turn)}
+     <div class="card center"><div class="big">⏱️</div>
+     <div class="q">Sıra ${esc(S.names[v.turn])}'da!</div>
+     <p class="muted">60 saniyen var. Kelimeyi yasaklı kelimeleri kullanmadan anlat, ${esc(S.names[other(v.turn)])} tahmin etsin. Telefonu sadece sen gör!</p></div>
+     <button class="btn" onclick="tabooStart()">Başla</button>`;
+    return;
+  }
+  if(v.phase==="play"){
+    if(v.i>=v.deck.length){ v.deck=shuffle(TABOO); v.i=0; }
+    const [w,ban]=v.deck[v.i];
+    $app.innerHTML = `${topBar("🗣️ "+Math.ceil(v.left)+" sn")}
+     <div class="timer"><i id="tb" style="width:${v.left/60*100}%"></i></div>
+     <p class="center" style="font-size:18px">Bu tur: <b>${v.pts}</b> puan</p>
+     <div class="card center"><div class="tag">Anlat</div><div class="q" style="font-size:32px;margin:6px 0">${esc(w)}</div>
+     <ul class="taboo">${ban.map(b=>`<li>🚫 ${esc(b)}</li>`).join("")}</ul></div>
+     <div class="row"><button class="btn ok" onclick="tabooAct(5)">Doğru +5</button><button class="btn no" onclick="tabooAct(-5)">Tabu −5</button></div>
+     <button class="btn ghost" onclick="tabooAct(0)">Pas</button>`;
+    return;
+  }
+  /* done */
+  $app.innerHTML = `${topBar("🗣️ Süre bitti")}${scoreBar(v.turn)}
+   <div class="card center"><div class="big">⌛</div><div class="q">${esc(S.names[v.turn])} bu turda ${v.pts} puan topladı!</div></div>
+   <button class="btn" onclick="S.view.turn=1-S.view.turn;S.view.phase='ready';renderTaboo()">Sıra ${esc(S.names[other(v.turn)])}'da →</button>
+   <button class="btn ghost" onclick="go('menu')">Menüye dön</button>`;
+}
+function tabooStart(){
+  const v=S.view; v.phase="play"; v.left=60; v.pts=0; renderTaboo();
+  S.timerId=setInterval(()=>{ v.left-=0.25;
+    const tb=document.getElementById("tb"); if(tb) tb.style.width=(v.left/60*100)+"%";
+    const pill=document.querySelector(".pill"); if(pill) pill.textContent="🗣️ "+Math.max(0,Math.ceil(v.left))+" sn";
+    if(v.left<=0){ stopTimer(); add(v.turn,v.pts); v.phase="done"; buzz(); renderTaboo(); } },250);
+}
+function tabooAct(n){ const v=S.view; v.pts=Math.max(0,v.pts+n); v.i++; renderTaboo(); }
+
+/* Doğruluk mu cesaret mi */
+function renderTD(){
+  const v=S.view;
+  if(!v.card){
+    $app.innerHTML = `${topBar("🔥 Doğruluk / Cesaret")}${scoreBar(v.turn)}
+     <div class="card center"><div class="big">🎯</div><div class="q">Sıra ${esc(S.names[v.turn])}'da!</div>
+     <p class="muted">Seç bakalım...</p></div>
+     <div class="row"><button class="btn" onclick="tdPick('t')">Doğruluk 💬</button><button class="btn" onclick="tdPick('d')">Cesaret 😈</button></div>
+     <button class="btn ghost" onclick="tdPick(Math.random()<.5?'t':'d')">Şansa bırak 🎲</button>`;
+    return;
+  }
+  $app.innerHTML = `${topBar("🔥 Doğruluk / Cesaret")}${scoreBar(v.turn)}
+   <div class="card center"><div class="tag">${v.card.type==='t'?'Doğruluk':'Cesaret'}</div>
+   <div class="q" style="margin-top:10px">${esc(v.card.text)}</div></div>
+   <div class="row"><button class="btn ok" onclick="tdRes(true)">Yaptı ✅ +5</button><button class="btn no" onclick="tdRes(false)">Pas ❌</button></div>`;
+}
+function tdPick(t){ const v=S.view;
+  if(t==='t'){ if(v.ti>=v.truth.length){v.truth=shuffle(TRUTH);v.ti=0} v.card={type:'t',text:v.truth[v.ti++]}; }
+  else { if(v.di>=v.dare.length){v.dare=shuffle(DARE);v.di=0} v.card={type:'d',text:v.dare[v.di++]}; }
+  renderTD(); }
+function tdRes(ok){ const v=S.view; if(ok) add(v.turn,5); v.card=null; v.turn=other(v.turn); renderTD(); }
+
+/* Bu mu O mu */
+function renderTT(){
+  const v=S.view;
+  if(v.i>=v.qs.length){ v.qs=shuffle(THISTHAT); v.i=0; }
+  const [a,b]=v.qs[v.i], guesser=v.turn, picker=other(v.turn);
+  if(v.phase==="guess"){
+    $app.innerHTML = `${topBar("⚖️ Bu mu O mu?")}${scoreBar(guesser)}
+     <div class="card center"><div class="tag">${esc(S.names[guesser])} gizlice tahmin ediyor</div>
+     <div class="q" style="margin-top:8px">${esc(S.names[picker])} hangisini seçer?</div>
+     <p class="muted">${esc(S.names[picker])} bakmasın! 🙈</p></div>
+     <div class="row"><button class="btn" onclick="ttGuess(0)">${esc(a)}</button><button class="btn" onclick="ttGuess(1)">${esc(b)}</button></div>`;
+  } else if(v.phase==="pick"){
+    $app.innerHTML = `${topBar("⚖️ Bu mu O mu?")}${scoreBar(guesser)}
+     <div class="card center"><div class="big">📱➡️</div><div class="q">Telefonu ${esc(S.names[picker])}'a ver</div>
+     <p class="muted">${esc(S.names[picker])}, dürüstçe seç bakalım:</p></div>
+     <div class="row"><button class="btn" onclick="ttPick(0)">${esc(a)}</button><button class="btn" onclick="ttPick(1)">${esc(b)}</button></div>`;
+  } else {
+    const ok=v.guess===v.pick;
+    $app.innerHTML = `${topBar("⚖️ Bu mu O mu?")}${scoreBar(guesser)}
+     <div class="card center"><div class="big">${ok?'🎉':'😅'}</div>
+     <div class="q">${esc(S.names[picker])}: ${esc(v.pick===0?a:b)}</div>
+     <p class="muted">${esc(S.names[guesser])}'ın tahmini: ${esc(v.guess===0?a:b)}</p>
+     <p style="font-size:20px;font-weight:800">${ok?'Bildin! +5':'Bilemedin!'}</p></div>
+     <button class="btn" onclick="ttNext()">Sıradaki →</button>`;
+    if(ok) miniConfetti();
+  }
+}
+function ttGuess(k){ S.view.guess=k; S.view.phase="pick"; renderTT(); }
+function ttPick(k){ const v=S.view; v.pick=k; if(v.guess===k) add(v.turn,5); v.phase="reveal"; renderTT(); }
+function ttNext(){ const v=S.view; v.i++; v.turn=other(v.turn); v.phase="guess"; v.guess=null; renderTT(); }
+
+function endRound(title){
+  $app.innerHTML = `${topBar("Tur bitti")}<div class="center"><div class="big">🎊</div><h2>${title}</h2></div>
+   ${scoreBar(-1)}
+   <button class="btn" onclick="go('menu')">Başka oyuna geç</button>
+   <button class="btn gold" onclick="go('final')">🏆 Geceyi bitir</button>`;
+  miniConfetti();
+}
+
+/* ======================= EFEKTLER ======================= */
+function buzz(){ try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){} }
+const cv=document.getElementById("conf"), cx=cv.getContext("2d"); let parts=[], raf=null;
+function sizeCv(){ cv.width=innerWidth; cv.height=innerHeight; } sizeCv(); addEventListener("resize",sizeCv);
+function burst(n){
+  const cols=["#ff5c9e","#ffc53d","#8b5cf6","#22c7a0","#ffffff"];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,
+    s:Math.random()*6+4,c:cols[i%cols.length],r:Math.random()*6,life:120});
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.vy+=.3; p.x+=p.vx; p.y+=p.vy; p.r+=.1; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+20);
+  if(parts.length){ raf=requestAnimationFrame(tick); } else { raf=null; cx.clearRect(0,0,cv.width,cv.height); }
+}
+function miniConfetti(){ burst(40); }
+function confetti(){ burst(120); setTimeout(()=>burst(80),400); }
+
+go("home");
+</script>
+</body>
+</html>
