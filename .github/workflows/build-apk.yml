@@ -27,17 +27,17 @@ jobs:
           ./gradlew assembleRelease --no-daemon
 
       - name: APK'yi yeniden adlandır
-        run: cp app/build/outputs/apk/release/app-release.apk QuizGecesi.apk
+        run: cp app/build/outputs/apk/release/app-release.apk KafaKafaya.apk
 
       - name: Artifact olarak yükle
         uses: actions/upload-artifact@v4
         with:
-          name: QuizGecesi-apk
-          path: QuizGecesi.apk
+          name: KafaKafaya-apk
+          path: KafaKafaya.apk
 
       - name: Release olarak yayınla (indirmesi kolay olsun)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: Quiz Gecesi v2.0.${{ github.run_number }}
-          files: QuizGecesi.apk
+          tag_name: v3.0.${{ github.run_number }}
+          name: Kafa Kafaya v3.0.${{ github.run_number }}
+          files: KafaKafaya.apk

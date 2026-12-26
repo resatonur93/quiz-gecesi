@@ -1,9 +1,11 @@
-# Quiz Gecesi 💘🎲
+# Kafa Kafaya 💘🎲
 
-İki kişilik quiz ve oyun gecesi uygulaması (Android).
+İki kişilik parti ve quiz oyunu uygulaması (Android).
+
+**İçerik:** 176 bilgi sorusu, 70 'Beni tanıyor musun' sorusu, 70 emoji bulmacası, 102 yasaklı kelime kartı, 78 doğruluk/cesaret kartı, 60 'Bu mu O mu' ikilisi, 97 sıcak patates kategorisi, Alnında için 7 kategoride 300+ kelime.
 
 ## İçindeki oyunlar
-- 🟠 **Alnında**: Telefonu alnına koy, partnerin anlatsın; aşağı eğ = doğru, yukarı kaldır = pas (5 kategori)
+- 🟠 **Alnında**: Telefonu alnına koy, partnerin anlatsın; aşağı eğ = doğru, yukarı kaldır = pas (7 kategori + karışık)
 - 🥔 **Sıcak Patates**: Kategoriden bir şey söyle, pas ver; patates gizli bir sürede patlar
 - 🧠 **Bilgi Yarışması**: 10 soru, 20 saniye süre, hızlı cevaba bonus puan (48 soruluk havuz)
 - 💞 **Beni Tanıyor musun?**: Partnerinin cevabını tahmin et, o onaylasın

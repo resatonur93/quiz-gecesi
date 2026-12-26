@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Quiz Gecesi</title>
+<title>Kafa Kafaya</title>
 <style>
   :root{
     --cream:#F8F3E9; --ink:#1E1A17; --orange:#F4623A; --blue:#2F86E6; --green:#77DD8F;
@@ -233,6 +233,266 @@ const POTATO = [
  "Bir dizi adı","Bir baharat","Bir böcek","Bir mobilya","Bir masal kahramanı","Plajda bulunan bir şey","Bir dil"
 ];
 
+
+/* ---------- EK İÇERİK ---------- */
+QUIZ.push(
+ ["Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",["1919","1920","1923","1938"],2],
+ ["Dünyanın en büyük çölü (sıcak çöller arasında) hangisidir?",["Gobi","Sahra","Kalahari","Atacama"],1],
+ ["Fransa'nın başkenti neresidir?",["Lyon","Marsilya","Paris","Nice"],2],
+ ["İtalya'nın başkenti neresidir?",["Milano","Roma","Napoli","Venedik"],1],
+ ["İspanya'nın başkenti neresidir?",["Barselona","Sevilla","Madrid","Valensiya"],2],
+ ["Almanya'nın başkenti neresidir?",["Münih","Hamburg","Frankfurt","Berlin"],3],
+ ["Japonya'nın başkenti neresidir?",["Kyoto","Osaka","Tokyo","Hiroşima"],2],
+ ["Kanada'nın başkenti neresidir?",["Toronto","Vancouver","Ottawa","Montreal"],2],
+ ["Avustralya'nın başkenti neresidir?",["Sidney","Melbourne","Kanberra","Perth"],2],
+ ["Mısır'ın başkenti neresidir?",["İskenderiye","Kahire","Luksor","Giza"],1],
+ ["Yunanistan'ın başkenti neresidir?",["Selanik","Atina","Girit","Rodos"],1],
+ ["Rusya'nın başkenti neresidir?",["Moskova","St. Petersburg","Kazan","Soçi"],0],
+ ["Brezilya'nın başkenti neresidir?",["Rio de Janeiro","São Paulo","Brasília","Salvador"],2],
+ ["Hollanda'nın başkenti neresidir?",["Rotterdam","Lahey","Amsterdam","Utrecht"],2],
+ ["Portekiz'in başkenti neresidir?",["Porto","Lizbon","Faro","Braga"],1],
+ ["İsviçre'nin para birimi nedir?",["Euro","Frank","Kron","Sterlin"],1],
+ ["İngiltere'nin para birimi nedir?",["Euro","Dolar","Sterlin","Frank"],2],
+ ["ABD'nin para birimi nedir?",["Dolar","Euro","Peso","Frank"],0],
+ ["Hangi kıta en kalabalık kıtadır?",["Afrika","Avrupa","Asya","Güney Amerika"],2],
+ ["Dünyanın en yüksek dağı hangisidir?",["K2","Everest","Kilimanjaro","Mont Blanc"],1],
+ ["Kapadokya hangi bölgemizdedir?",["Ege","İç Anadolu","Karadeniz","Akdeniz"],1],
+ ["Pamukkale hangi ilimizdedir?",["Aydın","Muğla","Denizli","Antalya"],2],
+ ["Sümela Manastırı hangi ilimizdedir?",["Rize","Trabzon","Artvin","Giresun"],1],
+ ["Türkiye'nin en büyük gölü hangisidir?",["Tuz Gölü","Van Gölü","Beyşehir Gölü","Eğirdir Gölü"],1],
+ ["Türkiye'nin en uzun nehri (tamamı yurt içinde) hangisidir?",["Fırat","Sakarya","Kızılırmak","Yeşilırmak"],2],
+ ["İstanbul Boğazı hangi iki denizi birleştirir?",["Ege ve Akdeniz","Karadeniz ve Marmara","Marmara ve Ege","Karadeniz ve Ege"],1],
+ ["Kaç tane coğrafi bölgemiz vardır?",["5","6","7","8"],2],
+ ["Türkiye kaç ile sahiptir?",["79","80","81","82"],2],
+ ["Ankara hangi yıl başkent olmuştur?",["1920","1921","1923","1924"],2],
+ ["İstiklal Marşı'nın yazarı kimdir?",["Namık Kemal","Mehmet Akif Ersoy","Ziya Gökalp","Tevfik Fikret"],1],
+ ["Çanakkale Savaşı hangi yıl başlamıştır?",["1912","1914","1915","1918"],2],
+ ["Malazgirt Savaşı hangi yıl yapılmıştır?",["1071","1176","1243","1453"],0],
+ ["Osmanlı Devleti'nin kurucusu kimdir?",["Orhan Gazi","Osman Gazi","Ertuğrul Gazi","I. Murat"],1],
+ ["Mimar Sinan'ın 'ustalık eserim' dediği cami hangisidir?",["Süleymaniye","Şehzade","Selimiye","Sultanahmet"],2],
+ ["Güneş bir ...?",["Gezegen","Yıldız","Uydu","Kuyruklu yıldız"],1],
+ ["Ay, Dünya'nın neyidir?",["Gezegeni","Yıldızı","Uydusu","Galaksisi"],2],
+ ["Işık mı daha hızlıdır, ses mi?",["Ses","Işık","Aynı hızdadırlar","Ortama göre ses"],1],
+ ["Su kaç derecede kaynar (deniz seviyesinde)?",["90°C","100°C","110°C","120°C"],1],
+ ["Su kaç derecede donar?",["0°C","-10°C","4°C","10°C"],0],
+ ["Hangi gaz soluduğumuz havada en çok bulunur?",["Oksijen","Karbondioksit","Azot","Hidrojen"],2],
+ ["İnsan vücudunda kanı pompalayan organ hangisidir?",["Akciğer","Kalp","Böbrek","Karaciğer"],1],
+ ["DNA'nın açılımında 'D' harfi neyi ifade eder? (İngilizce)",["Double","Deoksiribo","Dinamik","Dijital"],1],
+ ["Bir üçgenin iç açıları toplamı kaç derecedir?",["90","180","270","360"],1],
+ ["Bir karenin kaç kenarı vardır?",["3","4","5","6"],1],
+ ["Pi sayısı yaklaşık kaçtır?",["2,14","3,14","4,14","3,41"],1],
+ ["12 x 12 kaçtır?",["124","132","144","156"],2],
+ ["Bir kilogram kaç gramdır?",["100","500","1000","10000"],2],
+ ["Bir kilometre kaç metredir?",["100","1000","10000","100000"],1],
+ ["Gökyüzü neden mavi görünür?",["Denizin yansıması","Işığın saçılması","Ozon tabakasının rengi","Bulutlar yüzünden"],1],
+ ["Hangi hayvan memeli olduğu halde uçabilir?",["Penguen","Yarasa","Uçan balık","Devekuşu"],1],
+ ["Mavi balina neyle beslenir?",["Köpekbalığı","Kril","Fok","Ahtapot"],1],
+ ["Hangi hayvan kış uykusuna yatar?",["Ayı","Kedi","At","İnek"],0],
+ ["Bal arıları ne üretir?",["Süt","Bal","İpek","Yün"],1],
+ ["İpek hangi canlıdan elde edilir?",["Örümcek","İpek böceği","Arı","Karınca"],1],
+ ["Hangi hayvanın boynu en uzundur?",["Deve","Zürafa","Kuğu","Fil"],1],
+ ["Kangurular hangi ülkeye özgüdür?",["Güney Afrika","Avustralya","Brezilya","Hindistan"],1],
+ ["Pandalar en çok ne yer?",["Bambu","Balık","Muz","Bal"],0],
+ ["Bukalemun neyiyle ünlüdür?",["Hızıyla","Renk değiştirmesiyle","Sesiyle","Uçmasıyla"],1],
+ ["Bir örümceğin kaç bacağı vardır?",["6","8","10","12"],1],
+ ["Bir böceğin kaç bacağı vardır?",["4","6","8","10"],1],
+ ["Yunuslar nefesi nereden alır?",["Solungaçtan","Başlarının üstündeki delikten","Ağızlarından","Derilerinden"],1],
+ ["Kaplumbağalar ne kadar yaşayabilir?",["En fazla 10 yıl","20 yıl","100 yılı aşabilir","5 yıl"],2],
+ ["'Yaprak Dökümü' romanının yazarı kimdir?",["Reşat Nuri Güntekin","Halide Edib","Sabahattin Ali","Orhan Pamuk"],0],
+ ["'Kürk Mantolu Madonna' kimin eseridir?",["Yaşar Kemal","Sabahattin Ali","Oğuz Atay","Ahmet Hamdi Tanpınar"],1],
+ ["Nobel Edebiyat Ödülü alan Türk yazar kimdir?",["Yaşar Kemal","Orhan Pamuk","Elif Şafak","Nazım Hikmet"],1],
+ ["'İnce Memed' romanının yazarı kimdir?",["Yaşar Kemal","Kemal Tahir","Orhan Kemal","Fakir Baykurt"],0],
+ ["'Küçük Prens' kitabının yazarı kimdir?",["Jules Verne","Antoine de Saint-Exupéry","Victor Hugo","Albert Camus"],1],
+ ["'Sefiller' romanının yazarı kimdir?",["Victor Hugo","Balzac","Flaubert","Zola"],0],
+ ["'Don Kişot' kimin eseridir?",["Cervantes","Dante","Shakespeare","Goethe"],0],
+ ["'Hamlet' kimin eseridir?",["Molière","Shakespeare","Çehov","İbsen"],1],
+ ["'Yıldızlı Gece' tablosu kimindir?",["Monet","Van Gogh","Dalí","Rembrandt"],1],
+ ["'Çığlık' tablosunun ressamı kimdir?",["Edvard Munch","Gustav Klimt","Salvador Dalí","Picasso"],0],
+ ["Beethoven hangi alanda ünlüdür?",["Resim","Müzik","Heykel","Edebiyat"],1],
+ ["Hangi enstrümanın tuşları vardır?",["Keman","Gitar","Piyano","Bağlama"],2],
+ ["Bağlama kaç telli bir sazdır (yaygın olarak)?",["4","6","7","12"],2],
+ ["'Titanik' filminde başrol oynayan erkek oyuncu kimdir?",["Brad Pitt","Leonardo DiCaprio","Tom Cruise","Johnny Depp"],1],
+ ["Hangi film bir gemi kazasını anlatır?",["Avatar","Titanik","Matrix","Gladyatör"],1],
+ ["'Aslan Kral' filminde aslan yavrusunun adı nedir?",["Simba","Nala","Mufasa","Scar"],0],
+ ["'Kayıp Balık Nemo'da Nemo hangi tür balıktır?",["Japon balığı","Palyaço balığı","Köpekbalığı","Kılıç balığı"],1],
+ ["Hangi süper kahraman örümcek tarafından ısırılmıştır?",["Batman","Süpermen","Örümcek Adam","Demir Adam"],2],
+ ["Süpermen hangi gezegenden gelir?",["Mars","Kripton","Asgard","Vulkan"],1],
+ ["Harry Potter hangi okulda okur?",["Hogwarts","Narnia","Mordor","Olimpos"],0],
+ ["Olimpiyat halkaları kaç tanedir?",["4","5","6","7"],1],
+ ["Basketbolda bir takım sahada kaç oyuncuyla oynar?",["5","6","7","11"],0],
+ ["Voleybolda bir takım sahada kaç oyuncuyla oynar?",["5","6","7","9"],1],
+ ["Tenis maçında 'sıfır' puana ne denir?",["Love","Zero","Nil","Ace"],0],
+ ["Bir maraton yaklaşık kaç kilometredir?",["21","30","42","50"],2],
+ ["Dünya Kupası hangi sporla ilgilidir? (en bilineni)",["Basketbol","Futbol","Tenis","Golf"],1],
+ ["Satrançta en güçlü taş hangisidir?",["Şah","Vezir","Kale","Fil"],1],
+ ["Sushi hangi ülkenin mutfağındandır?",["Çin","Kore","Japonya","Tayland"],2],
+ ["Paella hangi ülkenin yemeğidir?",["İtalya","İspanya","Meksika","Portekiz"],1],
+ ["Taco hangi ülkenin mutfağındandır?",["Meksika","Arjantin","İspanya","Küba"],0],
+ ["Kruvasan hangi ülkeyle özdeşleşmiştir?",["Almanya","Fransa","Belçika","Avusturya"],1],
+ ["Humus temelde hangi baklagilden yapılır?",["Mercimek","Fasulye","Nohut","Bezelye"],2],
+ ["Tofu neyden yapılır?",["Pirinç","Soya","Mısır","Buğday"],1],
+ ["Hangisi bir turunçgildir?",["Elma","Portakal","Armut","Üzüm"],1],
+ ["Kahve çekirdekleri aslında hangi bitkinin parçasıdır?",["Kök","Meyve çekirdeği","Yaprak","Kabuk"],1],
+ ["Hangi meyvenin dışında tohumları vardır?",["Muz","Çilek","Kiraz","Erik"],1],
+ ["Patates hangi kıtadan dünyaya yayılmıştır?",["Asya","Avrupa","Güney Amerika","Afrika"],2],
+ ["Türk kahvesi UNESCO listesine girmiş midir?",["Evet","Hayır","Sadece aday","Bilinmiyor"],0],
+ ["İnternette 'www' neyin kısaltmasıdır?",["World Wide Web","World Web Wire","Wide World Web","Web World Wide"],0],
+ ["Apple şirketinin logosunda hangi meyve vardır?",["Armut","Elma","Kiraz","Portakal"],1],
+ ["Bir bayt kaç bittir?",["4","8","16","32"],1],
+ ["İnsanoğlu Ay'a ilk kez hangi yıl ayak bastı?",["1959","1969","1979","1989"],1],
+ ["Hangi gezegen en sıcaktır?",["Merkür","Venüs","Mars","Jüpiter"],1],
+ ["Güneş sisteminde kaç gezegen vardır?",["7","8","9","10"],1],
+ ["Gökkuşağının en üstteki rengi hangisidir?",["Mor","Kırmızı","Sarı","Mavi"],1],
+ ["Sarı ile mavi karışınca hangi renk olur?",["Turuncu","Mor","Yeşil","Kahverengi"],2],
+ ["Kırmızı ile sarı karışınca hangi renk olur?",["Turuncu","Pembe","Mor","Yeşil"],0],
+ ["Bir haftada kaç gün vardır?",["5","6","7","8"],2],
+ ["Bir yılda kaç ay 31 çeker?",["5","6","7","8"],2],
+ ["Şubat ayı normal yıllarda kaç gün çeker?",["28","29","30","31"],0],
+ ["Hangi mevsimde gündüzler en uzundur?",["İlkbahar","Yaz","Sonbahar","Kış"],1],
+ ["Sevgililer Günü hangi tarihtedir?",["14 Şubat","14 Mart","1 Nisan","23 Nisan"],0],
+ ["23 Nisan hangi bayramdır?",["Cumhuriyet Bayramı","Ulusal Egemenlik ve Çocuk Bayramı","Zafer Bayramı","Gençlik ve Spor Bayramı"],1],
+ ["30 Ağustos hangi bayramdır?",["Zafer Bayramı","Cumhuriyet Bayramı","Kurtuluş Günü","Gençlik Bayramı"],0],
+ ["Norveç hangi kıtadadır?",["Asya","Avrupa","Kuzey Amerika","Okyanusya"],1],
+ ["Kuzey ışıklarını görmek için en uygun mevsim hangisidir?",["Yaz","Kış","İlkbahar","Fark etmez"],1],
+ ["Fiyort nedir?",["Bir tür dağ","Buzulların oyduğu derin deniz koyu","Bir yanardağ","Bir çöl"],1],
+ ["Orkalara İngilizcede ne ad verilir?",["Blue whale","Killer whale","Sperm whale","Humpback whale"],1],
+ ["Dünyanın en büyük hayvanı hangisidir?",["Fil","Mavi balina","Balina köpekbalığı","Zürafa"],1],
+ ["Ahtapotların kanı hangi renktedir?",["Kırmızı","Yeşil","Mavi","Sarı"],2],
+ ["Flamingoların pembe rengi nereden gelir?",["Genetik","Yedikleri besinler","Güneş","Su"],1],
+ ["Hangi kuş geri geri uçabilir?",["Kartal","Sinek kuşu","Serçe","Martı"],1],
+ ["Hangi hayvan en uzun süre uyur (günde)?",["Koala","Fil","At","Zürafa"],0],
+ ["Kediler günde ortalama kaç saat uyur?",["4-6","8-10","12-16","20-22"],2],
+ ["Kedilerin bıyıkları ne işe yarar?",["Süs","Denge ve mesafe algılama","Koku alma","Tat alma"],1],
+ ["Bir kedinin kaç canı olduğu söylenir (deyimde)?",["3","7","9","12"],2]
+);
+
+KNOW.push(
+ "En sevdiğim kahvaltılık ne?","Hangi yemeği asla beğenmem?","En sevdiğim meyve hangisi?","Hangi şehirde yaşamak isterdim?",
+ "En sevdiğim tatil anımız hangisi?","Stresliyken beni ne rahatlatır?","En sevdiğim kitap ya da yazar?","Hangi diziyi tekrar tekrar izlerim?",
+ "Bir günüm tamamen boş olsa ne yaparım?","En çok hangi konuda konuşmayı severim?","Hangi şarkı bana seni hatırlatır?","En büyük hayalim ne?",
+ "Hangi huyunu en çok seviyorum?","En sevdiğim kokteyl ya da içecek ne?","Kendime aldığım en saçma şey ne?","En çok neye para harcarım?",
+ "Hangi ünlüye benzediğimi düşünürüm?","Çocukluğumda en sevdiğim oyun neydi?","En sevdiğim hayvan hangisi?","Hangi yeteneğim olsun isterdim?",
+ "Bir yemek yarışmasında ne pişirirdim?","Hangi mevsimde doğmak isterdim?","Hangi kelimeyi çok kullanırım?","Benim için mükemmel bir akşam nasıl olur?",
+ "En çok neye gülerim?","Hangi film sahnesinde ağladım?","En sevdiğim tatlı mekanı neresi?","Bir zaman makinem olsa hangi yıla giderdim?",
+ "Telefonumun duvar kâğıdında ne var?","Hangi alışkanlığımı bırakmak istiyorum?","En sevdiğim pijama hangisi?","Sabah ilk ne yaparım?",
+ "Hangi uygulamada en çok vakit geçiririm?","Doğum günümde ne yapmak isterim?","En sevdiğim çikolata hangisi?","Hangi spor dalını denemek isterim?",
+ "Bir ada ıssız kalsam yanıma alacağım 3 şey ne?","En çok hangi yemeğin kokusunu severim?","Hangi renk kıyafeti kendime en çok yakıştırırım?","En sevdiğim çizgi film karakteri kim?"
+);
+
+EMOJI.push(
+ ["🧙‍♂️⚡👓","Harry Potter","Film"],["🦸‍♂️🛡️🇺🇸","Kaptan Amerika","Film"],["🤖❤️🌱","Wall-E","Film"],["🐉🏠👦","Ejderhanı Nasıl Eğitirsin","Film"],
+ ["👸🐸💋","Prenses ve Kurbağa","Film"],["🐼🥋","Kung Fu Panda","Film"],["🧜‍♀️🌊👑","Küçük Deniz Kızı","Film"],["🍎👸🪞","Pamuk Prenses","Film"],
+ ["👠🎃🕛","Külkedisi","Film"],["🌹👹🏰","Güzel ve Çirkin","Film"],["🦍🏙️","King Kong","Film"],["🦈🌊😱","Jaws (Denizkızı... değil, Jaws)","Film"],
+ ["👽📞🏠","E.T.","Film"],["🧊🐘🐿️","Buz Devri","Film"],["🚗⚡🏁","Arabalar","Film"],["🐭👨‍🍳🇫🇷","Ratatuy","Film"],
+ ["🧸🍯","Winnie the Pooh","Film"],["🐟🐟🔍👴","Kayıp Balık Dori","Film"],["👻🏰👦","Casper","Film"],["🕶️💊🐇","Matrix","Film"],
+ ["🦖🦖🦖🌋","Jurassic World","Film"],["🚀⭐⚔️","Yıldız Savaşları","Film"],["🧞‍♂️🪔🐒","Alaaddin","Film"],["🏹👧🔥","Açlık Oyunları","Film"],
+ ["🐻🧥🇬🇧","Paddington","Film"],["🍫🎩🏭","Willy Wonka","Film"],["👨‍👩‍👧‍👦🦸","İnanılmaz Aile","Film"],["😡😢😊🧠","Ters Yüz","Film"],
+ ["🐱🥾","Çizmeli Kedi","Film"],["🟢👹🧅","Şrek","Film"],
+ ["🍳🥚🐔","Önce yumurta mı tavuk mu?","Deyim"],["🐄🐄💧","Damlaya damlaya göl olur... değil: İnek gibi bakmak","Deyim"],
+ ["🌧️☔🪣","Yağmurdan kaçarken doluya tutulmak","Deyim"],["🐟🌊🧠","Balık hafızalı","Deyim"],["🐘👂","Fil kulağı (dikkatle dinlemek değil!) — Kulak kesilmek","Deyim"],
+ ["💤🐰","Tavşan uykusu","Deyim"],["🐍🧶","Yılan hikayesi","Deyim"],["🦊🧠","Tilki gibi kurnaz","Deyim"],["🐓🌅","Horozla kalkmak","Deyim"],
+ ["🌍🔄💰","Para dünyayı döndürür","Söz"],["🔥🏠🧯","Yangından mal kaçırır gibi","Deyim"],["🎂🍰🎉","Doğum günü partisi","Kavram"],
+ ["🥶🧊🚿","Soğuk duş almak","Deyim"],["🐑🐑🐑💤","Koyun saymak","Kavram"],["❤️🔥💔","Aşk acısı","Kavram"],
+ ["🐦🐦🪨","Bir taşla iki kuş vurmak","Deyim"],["🐈🐁","Kedi ile fare gibi","Deyim"],["🍯👅","Ağzına bal çalmak","Deyim"],
+ ["👁️👁️🦷🦷","Göze göz dişe diş","Deyim"]
+);
+/* Belirsiz/şakalı olanları ayıkla, sadece net cevaplar kalsın */
+for(let i=EMOJI.length-1;i>=0;i--){ if(/değil|—/.test(EMOJI[i][1])) EMOJI.splice(i,1); }
+
+TABOO.push(
+ ["Plaj",["deniz","kum","güneş","şemsiye"]],["Kahvaltı",["sabah","yumurta","peynir","çay"]],["Hastane",["doktor","hemşire","hasta","ambulans"]],
+ ["Okul",["öğretmen","öğrenci","sınıf","ders"]],["Yağmur",["su","bulut","şemsiye","ıslak"]],["Bebek",["küçük","ağlamak","emzik","anne"]],
+ ["Polis",["suç","hırsız","üniforma","karakol"]],["Piknik",["çimen","sepet","mangal","orman"]],["Asansör",["kat","bina","yukarı","merdiven"]],
+ ["Kamp",["çadır","ateş","doğa","uyku tulumu"]],["Tren",["ray","vagon","istasyon","bilet"]],["Pasta",["doğum günü","krema","mum","tatlı"]],
+ ["Gelin",["düğün","damat","beyaz","duvak"]],["Nişan",["yüzük","söz","düğün","tören"]],["Balina",["deniz","büyük","memeli","orka"]],
+ ["Penguen",["kutup","kuş","siyah","buz"]],["Futbolcu",["top","gol","takım","maç"]],["Sihirbaz",["şapka","tavşan","numara","sihir"]],
+ ["Korsan",["gemi","hazine","papağan","göz bandı"]],["Vampir",["kan","diş","gece","Drakula"]],["Ninja",["Japonya","siyah","savaşçı","kılıç"]],
+ ["Dinozor",["eski","dev","fosil","nesli"]],["Robot",["makine","metal","yapay","insan"]],["Astronot",["uzay","roket","ay","yerçekimi"]],
+ ["Kardan adam",["kar","havuç","kış","burun"]],["Yılbaşı",["yeni yıl","Noel","çam","gece yarısı"]],["Hediye",["paket","doğum günü","sürpriz","almak"]],
+ ["Selfie",["fotoğraf","telefon","kendi","poz"]],["Instagram",["fotoğraf","paylaşım","takipçi","beğeni"]],["Netflix",["dizi","film","izlemek","abonelik"]],
+ ["Uyku tulumu",["kamp","uyumak","çadır","fermuar"]],["Mikrodalga",["ısıtmak","mutfak","fırın","yemek"]],["Çamaşır",["yıkamak","makine","kirli","kıyafet"]],
+ ["Terlik",["ayak","ev","giymek","ayakkabı"]],["Gözlük",["göz","cam","görmek","çerçeve"]],["Parfüm",["koku","şişe","sıkmak","güzel"]],
+ ["Makyaj",["ruj","yüz","rimel","kadın"]],["Berber",["saç","kesmek","sakal","makas"]],["Ütü",["kıyafet","buruşuk","sıcak","düzeltmek"]],
+ ["Bavul",["seyahat","tatil","eşya","tekerlek"]],["Pasaport",["yurt dışı","vize","kimlik","seyahat"]],["Havalimanı",["uçak","bilet","kalkış","bagaj"]],
+ ["Otel",["oda","tatil","resepsiyon","konaklama"]],["Kayak",["kar","dağ","kış","pist"]],["Yüzme",["havuz","deniz","su","mayo"]],
+ ["Yoga",["esneme","nefes","mat","meditasyon"]],["Koşu",["hız","spor","maraton","ayakkabı"]],["Bowling",["top","lobut","atmak","strike"]],
+ ["Karaoke",["şarkı","mikrofon","söylemek","ekran"]],["Sirk",["palyaço","çadır","akrobat","gösteri"]],["Lunapark",["dönme dolap","eğlence","bilet","oyuncak"]],
+ ["Müze",["eser","tarih","sergi","bilet"]],["Kütüphane",["kitap","okumak","sessiz","ödünç"]],["Market",["alışveriş","kasa","ürün","sepet"]],
+ ["Fırın",["ekmek","pişirmek","sıcak","simit"]],["Kahveci",["kahve","fincan","barista","latte"]],["Pizzacı",["pizza","sipariş","hamur","kurye"]],
+ ["Dondurmacı",["dondurma","külah","Maraş","top"]],["Çiçekçi",["çiçek","buket","gül","sevgili"]],["Kuyumcu",["altın","yüzük","takı","bilezik"]],
+ ["Veteriner",["hayvan","doktor","kedi","aşı"]],["Dişçi",["diş","ağız","çürük","doktor"]],["Mutfak",["yemek","ocak","tencere","pişirmek"]],
+ ["Banyo",["duş","su","havlu","tuvalet"]],["Balkon",["dışarı","ev","çiçek","manzara"]],["Kedi maması",["kedi","yemek","kap","hayvan"]],
+ ["Kumanda",["televizyon","kanal","tuş","pil"]],["Şarj aleti",["telefon","kablo","pil","prize"]],["Kulaklık",["müzik","dinlemek","kulak","ses"]],
+ ["Battaniye",["sıcak","örtü","kanepe","kış"]]
+);
+
+TRUTH.push(
+ "Benimle tanışmadan önce nasıl biriyle evleneceğini hayal ederdin?","Bende ilk dikkatini çeken şey neydi?","Hiç bana kızıp söylemediğin bir şey oldu mu?",
+ "Benimle ilgili en çok neye gülüyorsun?","Birlikte izlediğimiz en sevdiğin film hangisi?","Düğünümüzde en çok neyi heyecanla bekliyorsun?",
+ "Balayında kesinlikle yapmak istediğin bir şey var mı?","Benimle ilgili arkadaşlarına en çok ne anlatırsın?","Hiç gizlice benim telefonuma baktın mı? 😄",
+ "Bana aldığın en sevdiğin hediye hangisiydi?","Benden aldığın en sevdiğin hediye hangisiydi?","Bizim şarkımız hangisi sence?",
+ "On yıl sonra bizi nerede görüyorsun?","Benim yaptığım en lezzetli yemek hangisiydi?","Hiç bir tartışmamızda içinden 'haklı' dediğin oldu mu?",
+ "Benimle ilgili en sevdiğin küçük detay ne?","İlk buluşmamızda ne hissettin?","Benimle yapmaktan en çok keyif aldığın şey ne?",
+ "Bana hiç söylemediğin bir iltifat var mı?","Birlikte en çok güldüğümüz an hangisiydi?","Hangi konuda benden bir şey öğrendin?",
+ "Bir gün sadece ikimiz olsak ne yapmak isterdin?","Ben uyurken hiç beni izledin mi?","Benim hangi kıyafetimi en çok seviyorsun?",
+ "Sana kendini en sevilmiş hissettirdiğim an hangisiydi?","Çocukken nasıl bir çocuktun?"
+);
+DARE.push(
+ "Partnerine en sevdiğin üç özelliğini gözlerine bakarak söyle.","Bir dakika boyunca partnerinin elini bırakmadan konuş.",
+ "Partnerinin en sevdiği şarkıyı mırıldan, o tahmin etsin.","Partnerine 5 farklı tatlı lakap bul.","Bir çikolata ya da atıştırmalığı partnerinle paylaş.",
+ "Partnerinin saçını 30 saniye okşa.","Telefonunda partnerinin adını sevimli bir şeyle değiştir (bu gece için).","Partnerine sahte bir aşk ilanı yap, tiyatro gibi.",
+ "Partnerine bir yıldönümü kartı yazar gibi 3 cümle söyle.","Birlikte bir selfie çekin, en komik suratınızla.","10 saniye boyunca gülmeden partnerinin gözlerine bak.",
+ "Partnerinin ayaklarına 1 dakika masaj yap.","Bir hayvan sesiyle 'seni seviyorum' de.","Partnerinin yanağına 3 öpücük kondur.",
+ "Bir sonraki tur boyunca partnerine şarkı söyleyerek cevap ver.","Partnerine yarın akşam için bir sürpriz plan söz ver.",
+ "En komik dans hareketini partnerine öğret.","30 saniye boyunca bir sunucu gibi partnerini tanıt.","Partnerine bir masal anlat, kahramanı o olsun.",
+ "Partnerinin bir isteğini bu hafta yerine getireceğine söz ver.","Partnerinin en sevdiği yemeği yapıyormuş gibi pantomim yap.",
+ "Partnerine bir dakika boyunca sadece iltifat eden bir şiir uydur.","Kalkıp partnerine çay ya da kahve hazırla.","Partnerinle 20 saniye slow dans et."
+);
+
+THISTHAT.push(
+ ["Simit","Poğaça"],["Kahvaltı","Brunch"],["Netflix","YouTube"],["Erken yatmak","Geç kalkmak"],["Kitapçı","Kafe"],["Kış tatili","Yaz tatili"],
+ ["Roman","Kişisel gelişim"],["Instagram","TikTok"],["Pop","Rock"],["Türkçe şarkı","Yabancı şarkı"],["Ev yemeği","Restoran"],["Tatlı","Meyve"],
+ ["Lunapark","Müze"],["Konser","Tiyatro"],["Kamp","Otel"],["Dağ evi","Deniz kenarı"],["Fotoğraf çekmek","Fotoğrafta olmak"],["Sürpriz","Plan"],
+ ["Yürüyüş","Bisiklet"],["Sıcak çikolata","Limonata"],["Mum ışığı","Peri ışıkları"],["Çiçek","Çikolata"],["Uzun yolculuk","Kısa kaçamak"],
+ ["Masa oyunu","Video oyunu"],["Yağmurlu gün","Güneşli gün"],["Kedi videosu","Köpek videosu"],["Sushi","Pizza"],["Kahve","Sıcak çikolata"],
+ ["Romantik film","Aksiyon filmi"],["Mesaj atmak","Sesli mesaj"],["Erken gelmek","Tam vaktinde gelmek"],["Sahil yürüyüşü","Orman yürüyüşü"],
+ ["İstanbul","Samsun"],["Norveç","İtalya"],["Kuzey ışıkları","Tropik ada"],["Pijama günü","Gezme günü"],["Krep","Waffle"],["Patlamış mısır","Cips"],
+ ["Kucaklaşmak","El ele tutuşmak"],["Kahkaha","Gülümseme"]
+);
+
+ALNINDA["Hayvanlar"].push("Ayı","Kurt","Tilki","Leopar","Gergedan","Su aygırı","Zebra","Kartal","Martı","Tavuskuşu","Kuğu","Ördek","Horoz","Keçi","Koyun","İnek","At","Eşek","Hamster","Kertenkele","Yılan","Kurbağa","Denizanası","Yengeç","Istakoz");
+ALNINDA["Meslekler"].push("Hemşire","Mühendis","Gazeteci","Oyuncu","Şarkıcı","Futbolcu","Kaptan","Hostes","Kasap","Manav","Bekçi","Şoför","Eczacı","Veteriner","Psikolog","Dansçı","Yazar","Bilim insanı","Arkeolog","Dedektif","Kurye","Marangoz","Elektrikçi","Tesisatçı","Barista");
+ALNINDA["Yiyecekler"].push("Kebap","Köfte","Dolma","Sarma","İskender","Pide","Kısır","Cacık","Aşure","Lokum","Kadayıf","Sütlaç","Pankek","Krep","Tost","Sandviç","Patates kızartması","Nugget","Taco","Kruvasan","Kek","Kurabiye","Ananas","Avokado","Kiraz");
+ALNINDA["Eşyalar"].push("Televizyon","Kanepe","Halı","Perde","Lamba","Masa","Sandalye","Dolap","Yatak","Klavye","Fare","Şarj aleti","Tarak","Fön makinesi","Diş macunu","Havlu","Sabun","Terlik","Şapka","Eldiven","Atkı","Şemsiyelik","Vazo","Tablo","Termos");
+ALNINDA["Hareketler"].push("Bisiklet sürmek","Yoga yapmak","Ağırlık kaldırmak","Basketbol oynamak","Futbol oynamak","Bowling oynamak","Tenis oynamak","Sörf yapmak","Paten kaymak","Ip atlamak","Resim yapmak","Fotoğraf çekmek","Dikiş dikmek","Örgü örmek","Çiçek sulamak","Kedi sevmek","Pizza yapmak","Mektup yazmak","Hediye paketlemek","Yatak toplamak","Uçakta uçmak","Merdiven çıkmak","Sinek kovalamak","Gözlük takmak","Şemsiye açmak");
+ALNINDA["Filmler"]=["Titanik","Aslan Kral","Harry Potter","Yüzüklerin Efendisi","Şrek","Buz Devri","Arabalar","Matrix","Avatar","Örümcek Adam","Batman","Joker","Karlar Ülkesi","Kayıp Balık Nemo","Oyuncak Hikayesi","Yukarı Bak","Ratatuy","Ters Yüz","Kung Fu Panda","Jurassic Park","Yıldız Savaşları","E.T.","Gladyatör","Esaretin Bedeli","Hababam Sınıfı","Recep İvedik","Eşkıya","G.O.R.A.","Babam ve Oğlum","Vizontele"];
+ALNINDA["Ünlü Yerler"]=["Eyfel Kulesi","Kız Kulesi","Galata Kulesi","Ayasofya","Kapadokya","Pamukkale","Efes","Nemrut Dağı","Sümela Manastırı","Anıtkabir","Çin Seddi","Piramitler","Kolezyum","Pisa Kulesi","Özgürlük Heykeli","Big Ben","Taç Mahal","Machu Picchu","Niagara Şelalesi","Disneyland","Venedik","Santorini","Lofoten Adaları","Kuzey Kutbu","Sahra Çölü"];
+
+POTATO.push(
+ "Bir meyve suyu","Bir kuş türü","Bir köpek ırkı","Bir Türk yemeği","Bir ünlü futbolcu","Bir futbol takımı","Bir oyuncu","Bir Disney karakteri",
+ "Kırmızı renkli bir şey","Yuvarlak bir şey","Sarı renkli bir şey","Yeşil renkli bir şey","Bir okyanus veya deniz","Bir nehir","Bir dağ",
+ "Bir Avrupa ülkesi","Bir Asya ülkesi","Bir Afrika ülkesi","Bir uygulama","Bir sosyal medya","Bir araba markası","Bir telefon markası",
+ "Bir giyim markası","Bir yemek tarifi malzemesi","Bir pasta çeşidi","Bir çorba","Bir peynir türü","Bir kahve çeşidi","Bir çay çeşidi",
+ "Bir dans türü","Bir müzik türü","Bir şarkı adı","Bir masa oyunu","Bir video oyunu","Bir kart oyunu","Okyanusta yaşayan bir hayvan",
+ "Ormanda yaşayan bir hayvan","Çiftlikte yaşayan bir hayvan","Uçabilen bir şey","Elektrikle çalışan bir şey","Yazın kullanılan bir şey",
+ "Düğünde olan bir şey","Tatile giderken alınan bir şey","Bir hediye fikri","'A' harfiyle başlayan bir kelime","'M' harfiyle başlayan bir isim",
+ "'B' harfiyle başlayan bir yiyecek","Bir romantik film","Bir korku filmi","Bir çizgi film","Bir süper güç","Bir bilim insanı",
+ "Bir tarihî kişi","Bir Türk şarkıcı","Bir yabancı şarkıcı","Bir kozmetik ürünü","Bir saç modeli","Bir takı","Bir ayakkabı türü"
+);
+
+/* tekrarları temizle */
+(function(){
+  const uniq=(arr,key)=>{const s=new Set();return arr.filter(x=>{const k=key(x);if(s.has(k))return false;s.add(k);return true})};
+  const q=uniq(QUIZ,x=>x[0]); QUIZ.length=0; QUIZ.push(...q);
+  const k=uniq(KNOW,x=>x); KNOW.length=0; KNOW.push(...k);
+  const e=uniq(EMOJI,x=>x[1]); EMOJI.length=0; EMOJI.push(...e);
+  const t=uniq(TABOO,x=>x[0]); TABOO.length=0; TABOO.push(...t);
+  const tt=uniq(THISTHAT,x=>x.join("|")); THISTHAT.length=0; THISTHAT.push(...tt);
+  const p=uniq(POTATO,x=>x); POTATO.length=0; POTATO.push(...p);
+  for(const c in ALNINDA){ ALNINDA[c]=uniq(ALNINDA[c],x=>x); }
+})();
+
+
 /* ======================= YÜZLER (SVG) ======================= */
 const FACE = {
  sun:`<svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="32" fill="#F8C73C" stroke="#1E1A17" stroke-width="3.5"/><ellipse cx="28" cy="34" rx="4" ry="6" fill="#1E1A17"/><ellipse cx="46" cy="34" rx="4" ry="6" fill="#1E1A17"/></svg>`,
@@ -306,7 +566,7 @@ const SCREENS={
 home(){
   setNav("games");
   $app.innerHTML=`
-   <div class="top"><div class="logo">quizgecesi<i>.</i></div></div>
+   <div class="top"><div class="logo">kafakafaya<i>.</i></div></div>
    <div class="mono">Merhaba, ${esc(S.names[0])} & ${esc(S.names[1])}</div>
    <h1>Ne oynuyoruz?</h1>
    <div class="grid">${GAMES.map(g=>`
